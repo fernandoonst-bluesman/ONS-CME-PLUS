@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ONS CME Plus — Etiquetas e rastreabilidade</title>
+<meta name="description" content="ONS CME Plus: etiquetas, rastreabilidade, POP e guia para pacotes esterilizados em consultórios odontológicos (RDC Anvisa 1.002/2025).">
+<meta name="theme-color" content="#0a246a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ONS CME Plus">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192x192.png">
+<link rel="apple-touch-icon" href="icon-180x180.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#0a246a;--azul-medio:#1a3a8a;--azul-claro:#2d5be3;--azul-soft:#e8eeff;
+  --ouro:#f0b429;--ouro-dark:#c98d00;--verde:#1a9e5c;--vermelho:#d63b3b;
+  --cinza-bg:#f4f5f7;--cinza-borda:#d0d5e0;--cinza-texto:#4a5568;--branco:#fff;
+  --sombra:0 2px 12px rgba(10,36,106,.10);
+  --radius:10px;--radius-sm:6px;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-titulo:'Barlow Condensed','Arial Narrow',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--cinza-bg);color:#1a202c;line-height:1.4}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid rgba(45,91,227,.45);outline-offset:2px}
+.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+/* ===== TOPO ===== */
+.topbar{background:linear-gradient(90deg,var(--azul) 0%,var(--azul-medio) 60%,var(--azul-claro) 100%);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--ouro);padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.topbar-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-icon{height:42px;padding:4px 9px;background:#fff;border-radius:8px;display:flex;align-items:center;flex-shrink:0}
+.brand-icon img{height:100%;width:auto;display:block}
+.brand-text strong{font-family:var(--font-titulo);font-size:1.15rem;color:#fff;letter-spacing:1px;display:block;line-height:1;white-space:nowrap}
+.brand-text span{font-size:.6rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:1.5px;white-space:nowrap}
+.btn-topbar{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:8px 12px;color:#fff;font-size:.72rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.btn-topbar:hover{background:rgba(255,255,255,.22)}
+.btn-topbar .i{color:var(--ouro)}
+
+/* ===== CONTEÚDO ===== */
+.app-content{max-width:1440px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left))}
+.panel-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--cinza-borda);flex-wrap:wrap}
+.panel-header h1{font-family:var(--font-titulo);font-size:1.5rem;letter-spacing:.5px;color:var(--azul);margin:0;display:flex;align-items:center;gap:10px}
+.panel-header h1 .i{color:var(--azul-claro)}
+.panel-header .sub{font-size:.72rem;color:var(--cinza-texto);font-weight:500}
+.panel-header .espaco{margin-left:auto}
+
+.layout{display:grid;grid-template-columns:minmax(340px,450px) minmax(0,1fr);gap:20px;align-items:start}
+.section{background:var(--branco);border:1px solid var(--cinza-borda);border-radius:var(--radius);padding:16px;margin-bottom:16px;box-shadow:var(--sombra)}
+.section-title{font-size:.78rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;padding-bottom:8px;border-bottom:1.5px solid var(--azul-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.section-title .i{color:var(--azul-claro)}
+.section-title .direita{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--azul-claro)}
+
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.campos.c1{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:5px;min-width:0}
+.form-group label{font-size:.7rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.5px}
+.input{width:100%;padding:10px 12px;border:1.5px solid var(--cinza-borda);border-radius:var(--radius-sm);font-size:.9rem;font-family:var(--font);color:#1a202c;background:#fff;min-height:42px;transition:border-color .2s,box-shadow .2s}
+.input:focus{border-color:var(--azul-claro);outline:none;box-shadow:0 0 0 3px rgba(45,91,227,.12)}
+.input.falta{border-color:var(--vermelho);box-shadow:0 0 0 3px rgba(214,59,59,.15)}
+select.input{cursor:pointer}
+.dica{font-size:.72rem;color:var(--cinza-texto);margin:4px 0 0;line-height:1.45}
+.dica b{color:var(--azul)}
+.aviso{background:#fff8e1;border:1px solid var(--ouro);border-radius:var(--radius-sm);padding:8px 12px;font-size:.76rem;color:#6b4e00;font-weight:600;margin-bottom:12px;display:none}
+
+.opcoes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chip{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid var(--cinza-borda);border-radius:999px;font-size:.8rem;font-weight:600;color:var(--azul);cursor:pointer;background:#fff;min-height:42px;user-select:none}
+.chip input{width:18px;height:18px;accent-color:var(--azul);cursor:pointer}
+.chip:has(input:checked){background:var(--azul-soft);border-color:var(--azul-claro)}
+
+.btn{padding:10px 18px;border-radius:var(--radius-sm);font-size:.8rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;border:1.5px solid transparent;white-space:nowrap;min-height:44px}
+.btn-primary{background:var(--azul);color:#fff;border-color:var(--azul)}
+.btn-primary:hover{background:var(--azul-medio)}
+.btn-success{background:var(--verde);color:#fff;border-color:#158a4e}
+.btn-success:hover{background:#158a4e}
+.btn-danger{background:#fff;color:var(--vermelho);border-color:var(--vermelho)}
+.btn-danger:hover{background:var(--vermelho);color:#fff}
+.btn-outline{background:#fff;color:var(--azul);border-color:var(--cinza-borda)}
+.btn-outline:hover{border-color:var(--azul-claro);color:var(--azul-claro);background:var(--azul-soft)}
+.btn-sm{padding:6px 12px;font-size:.72rem;min-height:36px}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acoes .largo{grid-column:1/-1}
+@media screen and (max-width:380px){.acoes{grid-template-columns:1fr}}
+
+.item-fila{background:#f8f9fc;border:1px solid var(--cinza-borda);border-radius:var(--radius-sm);padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.82rem}
+.item-fila small{color:var(--cinza-texto)}
+.item-fila .rm{background:#fff;border:1.5px solid var(--vermelho);color:var(--vermelho);border-radius:6px;min-width:40px;min-height:36px;cursor:pointer;font-weight:700}
+.item-fila .rm:hover{background:var(--vermelho);color:#fff}
+.vazio-lista{color:var(--cinza-texto);font-size:.8rem;text-align:center;padding:10px}
+
+details.ajuda{background:#fff;border:1px solid var(--cinza-borda);border-left:4px solid var(--ouro);border-radius:var(--radius);padding:0;margin-bottom:16px;box-shadow:var(--sombra)}
+details.ajuda summary{cursor:pointer;padding:12px 16px;font-size:.8rem;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px;list-style:none;min-height:44px}
+details.ajuda summary::-webkit-details-marker{display:none}
+details.ajuda summary .i{color:var(--ouro-dark)}
+details.ajuda .corpo{padding:0 16px 14px;font-size:.8rem;color:#2d3748;line-height:1.55}
+details.ajuda ul{margin:6px 0 10px;padding-left:18px}
+details.ajuda li{margin-bottom:5px}
+.link{background:none;border:0;color:var(--vermelho);font-size:.75rem;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:36px}
+
+/* ===== PRÉ-VISUALIZAÇÃO ===== */
+.prev-box{background:#e6e9f0;border:1px solid var(--cinza-borda);border-radius:var(--radius);padding:14px;box-shadow:var(--sombra)}
+.prev-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.prev-topo .info{font-size:.78rem;color:var(--azul);font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.prev-topo .info small{font-weight:500;color:var(--cinza-texto)}
+#escala{width:100%;position:relative;overflow:hidden}
+#paginas{width:210mm;transform-origin:top left;display:flex;flex-direction:column;gap:14px}
+.folha-rot{font-size:.7rem;font-weight:700;color:var(--cinza-texto);margin:0 0 4px 2px;text-transform:uppercase;letter-spacing:.5px}
+.folha-a4{width:210mm;height:297mm;background:#fff;padding:10mm;box-shadow:0 4px 14px rgba(10,36,106,.2);display:flex;flex-wrap:wrap;align-content:flex-start;gap:3mm;overflow:hidden}
+.folha-a4[data-t="tam-60x40"]{padding-left:12mm;padding-right:12mm}
+.folha-a4[data-t="tam-92x35"],.folha-a4[data-t="tam-35x22"]{padding-left:11.5mm;padding-right:11.5mm}
+.folha-a4[data-t="tam-50x30"]{padding-left:27mm;padding-right:27mm}
+.vazio-prev{width:210mm;min-height:120mm;background:#fff;border:2px dashed var(--cinza-borda);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cinza-texto);font-size:.95rem;padding:20mm}
+body.sem-previa .col-prev{display:none}
+body.sem-previa .layout{grid-template-columns:minmax(0,760px);justify-content:center}
+
+/* ===== ETIQUETA (fonte fixa para sair igual em qualquer aparelho) ===== */
+.etiqueta{background:#fff;border:1px dashed #888;padding:1.5mm 2.5mm;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;break-inside:avoid;page-break-inside:avoid;font-family:Arial,Helvetica,sans-serif;color:#000;line-height:1.2}
+.tam-60x40{width:60mm;height:40mm;font-size:8pt}
+.tam-50x30{width:50mm;height:30mm;font-size:6.8pt}
+.tam-92x35{width:92mm;height:35mm;font-size:8.5pt}
+.tam-35x22{width:35mm;height:22mm;font-size:5.5pt;padding:1mm 1.5mm}
+.etq-topo{font-weight:bold;border-bottom:1px solid #000;padding-bottom:1px;display:flex;justify-content:space-between;gap:4px}
+.etq-topo span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.etq-topo span:last-child{white-space:nowrap}
+.etq-corpo{display:flex;justify-content:space-between;align-items:center;gap:4px;flex:1;margin:2px 0;min-height:0}
+.etq-textos{flex:1;min-width:0;overflow:hidden}
+.etq-textos>div{white-space:nowrap}
+.etiqueta.quebra .etq-textos>div,.etiqueta.quebra .linha-final{white-space:normal;overflow-wrap:anywhere}
+.etq-material{font-weight:bold;font-size:1.12em;margin-bottom:2px}
+.etq-qr{display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.etq-qr svg{display:block}
+.etq-central{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1px;min-height:0}
+.etq-central .linha-final{font-size:.9em;font-weight:bold;white-space:nowrap;max-width:100%;text-align:center}
+.etq-rodape{font-size:.85em;border-top:1px solid #000;padding-top:1px;display:flex;justify-content:space-between;white-space:nowrap}
+
+.rodape{max-width:1440px;margin:0 auto;padding:6px max(20px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));font-size:.74rem;color:var(--cinza-texto);text-align:center;line-height:1.55}
+.rodape a{color:var(--azul-claro);font-weight:600}
+.rodape .peq{font-size:.68rem;color:#6b7280;max-width:760px;margin:6px auto 0}
+
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--azul);color:#fff;border:2px solid var(--ouro);border-radius:10px;padding:10px 16px;font-size:.82rem;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:500;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.erro{background:var(--vermelho);border-color:#fff}
+
+/* ===== TABLET E CELULAR ===== */
+@media screen and (max-width:1000px){
+  .layout,body.sem-previa .layout{grid-template-columns:minmax(0,1fr)}
+  .acoes-wrap{position:sticky;bottom:0;z-index:50;margin:0 -16px -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(255,255,255,0),#fff 28%);border-radius:0 0 var(--radius) var(--radius)}
+}
+@media screen and (max-width:600px){
+  .topbar{padding-left:12px;padding-right:12px;min-height:56px}
+  .brand-text span,.btn-topbar .rot{display:none}
+  .app-content{padding:12px}
+  .panel-header h1{font-size:1.3rem}
+  .panel-header .sub{flex-basis:100%}
+  .section{padding:14px}
+  .input{font-size:16px}
+  .campos{grid-template-columns:1fr 1fr}
+  .campos.c1{grid-template-columns:1fr}
+  .prev-box{padding:10px}
+}
+@media screen and (max-width:380px){.campos{grid-template-columns:1fr}}
+
+/* ===== IMPRESSÃO A4 ===== */
+
+
+/* ================= ONS CME PLUS — acréscimos ================= */
+.header-wrap{position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(10,36,106,.18)}
+.header-wrap .topbar{position:static}
+.tabs{display:flex;gap:2px;background:#fff;border-bottom:1px solid var(--cinza-borda);padding:0 max(8px,env(safe-area-inset-left)) 0 max(8px,env(safe-area-inset-right));overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-width:92px;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:0;background:none;font-size:.78rem;font-weight:700;color:var(--cinza-texto);border-bottom:3px solid transparent;cursor:pointer;min-height:48px;white-space:nowrap;font-family:var(--font)}
+.tab:hover{background:#f4f6fc}
+.tab.ativa{color:var(--azul);border-bottom-color:var(--ouro);background:var(--azul-soft)}
+.tab .cont{background:var(--azul);color:#fff;border-radius:999px;font-size:.62rem;padding:1px 7px;min-width:18px;text-align:center}
+.painel{display:none}.painel.ativo{display:block}
+
+/* ajuda por campo */
+.rot-linha{display:flex;align-items:center;gap:4px}
+.ajuda-btn{background:var(--azul-soft);color:var(--azul-claro);border:1px solid #c9d6ff;border-radius:50%;width:22px;height:22px;min-width:22px;font-size:.72rem;font-weight:700;cursor:pointer;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;font-family:var(--font)}
+.ajuda-btn:hover,.ajuda-btn[aria-expanded="true"]{background:var(--azul-claro);color:#fff}
+.dica-campo{display:none;background:#f0f4ff;border-left:3px solid var(--azul-claro);padding:8px 10px;border-radius:4px;font-size:.74rem;line-height:1.5;color:#2d3748;margin:2px 0 4px;text-transform:none;letter-spacing:0;font-weight:400}
+.dica-campo.on{display:block}
+.dica-campo .art{display:block;margin-top:4px;color:var(--ouro-dark);font-weight:700;font-size:.68rem}
+
+/* sugestões (lista própria: funciona igual no celular e no PC) */
+.ac-wrap{position:relative}
+.ac-lista{display:none;position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border:1.5px solid var(--azul-claro);border-radius:6px;box-shadow:0 8px 24px rgba(10,36,106,.18);max-height:240px;overflow-y:auto;margin-top:2px}
+.ac-item{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:#fff;font-size:.88rem;cursor:pointer;border-bottom:1px solid #eef0f6;min-height:44px;font-family:var(--font);color:#1a202c}
+.ac-item:hover,.ac-item.sel{background:var(--azul-soft)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-top:8px;scrollbar-width:thin}
+.cat{flex:0 0 auto;padding:6px 12px;border:1.5px solid var(--cinza-borda);border-radius:999px;background:#fff;font-size:.72rem;font-weight:700;color:var(--azul);cursor:pointer;min-height:34px;font-family:var(--font)}
+.cat.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.sug{display:flex;flex-wrap:wrap;gap:6px;max-height:138px;overflow-y:auto;padding:2px 0}
+.sug button{padding:6px 11px;border:1px solid #c9d6ff;border-radius:999px;background:var(--azul-soft);font-size:.74rem;font-weight:600;color:var(--azul);cursor:pointer;min-height:34px;font-family:var(--font)}
+.sug button:hover{background:var(--azul-claro);color:#fff}
+.rot-mini{font-size:.66rem;font-weight:700;color:var(--cinza-texto);text-transform:uppercase;letter-spacing:.4px;margin-top:8px}
+
+details.ciclo{border:1.5px solid var(--cinza-borda);border-radius:var(--radius-sm);margin:4px 0 12px;background:#fafbff}
+details.ciclo>summary{cursor:pointer;padding:10px 12px;font-size:.76rem;font-weight:700;color:var(--azul);display:flex;align-items:center;gap:8px;list-style:none;min-height:44px}
+details.ciclo>summary::-webkit-details-marker{display:none}
+details.ciclo>summary::after{content:'▾';margin-left:auto;color:var(--azul-claro)}
+details.ciclo[open]>summary::after{content:'▴'}
+details.ciclo .in{padding:0 12px 10px}
+
+.qr-info{font-size:.72rem;color:var(--cinza-texto);background:#f8f9fc;border:1px dashed var(--cinza-borda);border-radius:6px;padding:8px 10px;margin:0 0 12px;line-height:1.5;overflow-wrap:anywhere}
+.qr-info.alerta{background:#fff8e1;border-color:var(--ouro);color:#6b4e00;word-break:normal}
+
+/* rastreabilidade */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--cinza-borda);border-radius:10px;padding:10px 12px;box-shadow:var(--sombra)}
+.stat b{font-size:1.5rem;color:var(--azul);display:block;font-family:var(--font-titulo);line-height:1.1}
+.stat span{font-size:.64rem;color:var(--cinza-texto);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.stat.alerta b{color:var(--vermelho)}
+.barra-rast{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.barra-rast .input{flex:1 1 200px;min-width:0}
+.barra-rast select.input{flex:0 1 200px}
+.botoes{display:flex;gap:8px;flex-wrap:wrap}
+.tab-wrap{overflow-x:auto;background:#fff;border:1px solid var(--cinza-borda);border-radius:var(--radius);box-shadow:var(--sombra)}
+table.rast{width:100%;border-collapse:collapse;font-size:.78rem}
+table.rast th{background:#f2f4f8;color:var(--azul);text-align:left;padding:9px 10px;font-size:.66rem;text-transform:uppercase;letter-spacing:.4px;border-bottom:1.5px solid var(--cinza-borda);white-space:nowrap}
+table.rast td{padding:9px 10px;border-bottom:1px solid #eef0f6;vertical-align:middle}
+table.rast tr:last-child td{border-bottom:0}
+table.rast .acoes-c{white-space:nowrap}
+.bd{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.66rem;font-weight:700;white-space:nowrap}
+.bd.ok{background:#e3f6ec;color:#127446}.bd.nok{background:#fde8e8;color:#b42318}.bd.pend{background:#fff4d6;color:#8a5d00}.bd.nd{background:#eef0f6;color:#5a6478}
+.vazio-rast{padding:26px 16px;text-align:center;color:var(--cinza-texto);font-size:.85rem}
+.nota{font-size:.72rem;color:var(--cinza-texto);margin-top:10px;line-height:1.5}
+
+.modal-ov{position:fixed;inset:0;background:rgba(8,20,60,.6);z-index:1000;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:14px}
+.modal-ov.on{display:flex}
+.modal{background:#fff;border-radius:12px;max-width:700px;width:100%;padding:18px;margin:auto;border:2px solid var(--azul)}
+.modal h3{margin:0 0 12px;color:var(--azul);font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.pk{font-size:.78rem;border:1px solid var(--cinza-borda);border-radius:6px;padding:8px 10px;margin-bottom:6px;background:#f8f9fc;display:flex;justify-content:space-between;gap:8px}
+
+/* POP */
+.pop-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pop-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pop-doc{background:#fff;border:1px solid var(--cinza-borda);border-radius:10px;padding:26px;max-width:880px;margin:0 auto;box-shadow:var(--sombra);font-size:.88rem;line-height:1.62;color:#1a202c}
+.pop-doc h2{font-family:var(--font-titulo);color:var(--azul);font-size:1.35rem;text-align:center;margin:0 0 4px;letter-spacing:.5px}
+.pop-doc .sub-pop{text-align:center;font-size:.76rem;color:var(--cinza-texto);margin-bottom:14px}
+.pop-cab{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.8rem}
+.pop-cab td{border:1px solid #9aa5ba;padding:6px 9px;vertical-align:top}
+.pop-cab td.l{background:#eef1f6;font-weight:700;width:26%;color:var(--azul)}
+.pop-corpo h3{font-size:.95rem;color:var(--azul);border-bottom:1.5px solid var(--azul-soft);padding-bottom:3px;margin:18px 0 6px}
+.pop-corpo p{margin:6px 0}
+.pop-corpo ul,.pop-corpo ol{margin:6px 0;padding-left:22px}
+.pop-corpo li{margin-bottom:4px}
+.pop-corpo .art{color:var(--ouro-dark);font-weight:700;font-size:.78em;white-space:nowrap}
+.pop-ass{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:38px;text-align:center;font-size:.76rem;color:var(--cinza-texto)}
+.pop-ass div{border-top:1px solid #1a202c;padding-top:6px}
+.pop-rod{margin-top:16px;font-size:.68rem;color:#6b7280;text-align:center;border-top:1px dashed var(--cinza-borda);padding-top:8px}
+.pop-corpo[contenteditable="true"]{outline:2px dashed var(--azul-claro);outline-offset:6px;background:#fcfdff;border-radius:4px}
+
+/* guia */
+.guia{max-width:900px;margin:0 auto}
+.g-card{background:#fff;border:1px solid var(--cinza-borda);border-radius:var(--radius);padding:16px 18px;margin-bottom:14px;box-shadow:var(--sombra)}
+.g-card h2{font-family:var(--font-titulo);font-size:1.2rem;color:var(--azul);margin:0 0 10px;letter-spacing:.4px}
+.g-card h3{font-size:.9rem;color:var(--azul);margin:0 0 4px}
+.g-card p,.g-card li{font-size:.84rem;line-height:1.6;color:#2d3748}
+.g-card ol,.g-card ul{padding-left:20px;margin:6px 0}
+.g-campo{border-top:1px solid #eef0f6;padding:12px 0}
+.g-campo:first-of-type{border-top:0}
+.g-campo .art{display:inline-block;background:#fff4d6;color:#8a5d00;border-radius:999px;padding:2px 10px;font-size:.68rem;font-weight:700;margin-top:4px}
+.g-campo .ex{font-size:.76rem;color:var(--cinza-texto);margin-top:3px}
+.g-campo .obr{font-size:.62rem;background:var(--vermelho);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:700}
+.g-campo .opc{font-size:.62rem;background:#eef0f6;color:#5a6478;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:700}
+
+.t-c{display:none}
+.etiqueta .etq-textos>.etq-material{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+body.modo-viewer .topbar-actions,body.modo-viewer .rodape{display:none!important}
+@media screen and (max-width:520px){.t-l{display:none}.t-c{display:inline}.tab{min-width:0;padding:10px 6px;gap:5px;font-size:.7rem}.tab .cont{font-size:.58rem;padding:1px 6px}}
+/* tela que abre ao ler o QR Code */
+body.modo-viewer .tabs,body.modo-viewer .painel,body.modo-viewer #relatorio{display:none!important}
+.viewer{display:none;max-width:560px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+body.modo-viewer .viewer{display:block}
+.v-card{background:#fff;border:1px solid var(--cinza-borda);border-radius:14px;box-shadow:var(--sombra);overflow:hidden;margin-bottom:14px}
+.v-status{padding:18px 16px;text-align:center;color:#fff}
+.v-status b{display:block;font-family:var(--font-titulo);font-size:1.7rem;letter-spacing:1px;line-height:1.1}
+.v-status span{font-size:.85rem;opacity:.95}
+.v-status.neutro{background:#4a5568}.v-status.ok{background:var(--verde)}.v-status.atencao{background:#d98e00}.v-status.venc{background:var(--vermelho)}
+.v-corpo{padding:6px 16px 10px}
+.v-linha{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eef0f6;font-size:.88rem}
+.v-linha:last-child{border-bottom:0}
+.v-linha span{color:var(--cinza-texto);font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;font-weight:700;flex:0 0 auto;padding-top:2px}
+.v-linha b{text-align:right;word-break:break-word}
+.v-aviso{background:#fff8e1;border:1px solid var(--ouro);border-radius:10px;padding:12px 14px;font-size:.8rem;line-height:1.55;color:#5a4300;margin-bottom:14px}
+.v-aviso ul{margin:6px 0 0;padding-left:18px}
+.v-ciclo{background:#f0f4ff;border:1px solid #c9d6ff;border-radius:10px;padding:12px 14px;font-size:.8rem;margin-bottom:14px}
+.v-ciclo h4{margin:0 0 6px;color:var(--azul);font-size:.78rem;text-transform:uppercase;letter-spacing:.4px}
+.v-rod{text-align:center;font-size:.72rem;color:var(--cinza-texto);line-height:1.6}
+.v-rod a{color:var(--azul-claro);font-weight:600}
+
+#relatorio{display:none}
+.rel-doc{font-size:.8rem;color:#000}
+.rel-doc h2{font-family:var(--font-titulo);color:var(--azul);font-size:1.4rem;margin:0 0 2px}
+.rel-doc table{width:100%;border-collapse:collapse;margin-top:10px}
+.rel-doc th,.rel-doc td{border:1px solid #9aa5ba;padding:4px 6px;font-size:.72rem;text-align:left;vertical-align:top}
+.rel-doc th{background:#eef1f6}
+
+@media screen and (max-width:760px){
+  table.rast thead{display:none}
+  table.rast,table.rast tbody,table.rast tr,table.rast td{display:block;width:100%}
+  table.rast tr{border-bottom:6px solid var(--cinza-bg);padding:8px 4px}
+  table.rast td{border:0;display:flex;justify-content:space-between;gap:10px;padding:5px 10px;text-align:right}
+  table.rast td::before{content:attr(data-l);font-size:.62rem;font-weight:700;color:var(--cinza-texto);text-transform:uppercase;letter-spacing:.4px;text-align:left;flex:0 0 auto;padding-top:2px}
+  table.rast td.acoes-c{justify-content:flex-end;flex-wrap:wrap}
+  table.rast td.acoes-c::before{display:none}
+  .tab{min-width:84px;padding:10px 10px;font-size:.72rem}
+  .tab .rt-longo{display:none}
+  .pop-doc{padding:16px}
+  .pop-ass{grid-template-columns:1fr}
+}
+
+/* ===== IMPRESSÃO ===== */
+/* ===== IMPRESSAO — BLOCO UNICO ===== */
+@page sheet{size:A4 portrait;margin:0}
+@page doc{size:A4 portrait;margin:14mm}
+
+@media print{
+  @page{size:A4 portrait; margin:0}
+  html,body{background:#fff!important}
+
+  /* --- Cores fieis --- */
+  *{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+
+  /* --- Esconder UI --- */
+  .header-wrap,.tabs,.rodape,.toast,.modal-ov,.viewer,.no-print{display:none!important}
+  .topbar,.panel-header,.prev-topo,.folha-rot,.vazio-prev,details.ajuda{display:none!important}
+
+  /* --- Mostrar apenas o painel certo --- */
+  body.print-etq .painel,
+  body.print-rel .painel,
+  body.print-pop .painel{display:none!important}
+  body.print-etq #p-etq,
+  body.print-pop #p-pop{display:block!important}
+  body.print-rel{page: doc}
+  body.print-rel #relatorio{display:block!important}
+
+  /* --- Aba Etiquetas --- */
+  body.print-etq .col-form,
+  body.print-etq .acoes-wrap,
+  body.print-etq .section{display:none!important}
+  body.print-etq #p-etq .panel-header{display:none!important}
+  body.print-etq .app-content{padding:0; max-width:none}
+  body.print-etq .layout{display:block}
+  body.print-etq .prev-box{background:none; border:0; padding:0; box-shadow:none}
+  body.print-etq #escala{height:auto!important; overflow:visible}
+  body.print-etq #paginas{transform:none!important; width:210mm; gap:0; display:block}
+  body.print-etq .folha-bloco{page: sheet; break-after:page; page-break-after:always}
+  body.print-etq .folha-bloco:last-child{break-after:auto; page-break-after:auto}
+  body.print-etq .folha-a4{box-shadow:none; margin:0; height:296mm; overflow:visible}
+  body.print-etq .etiqueta{border:.5pt solid #bbb}
+
+  /* --- Aba POP --- */
+  body.print-pop .app-content{padding:0}
+  body.print-pop #p-pop .pop-bar,
+  body.print-pop #p-pop .section{display:none!important}
+  body.print-pop #p-pop .pop-doc{
+    page: doc; border:0; box-shadow:none;
+    padding:0; max-width:none; border-radius:0
+  }
+  body.print-pop .pop-corpo[contenteditable="true"]{outline:0; background:none}
+  body.print-pop .pop-corpo h3{break-after:avoid; page-break-after:avoid}
+  body.print-pop .pop-corpo li,
+  body.print-pop .pop-cab tr{break-inside:avoid; page-break-inside:avoid}
+  body.print-pop .pop-corpo,
+  body.print-pop .rel-doc{orphans:3; widows:3}
+
+  /* --- POP: somente o quadro de informacoes --- */
+  body.pop-quadro #p-pop .pop-doc>*:not(h2):not(.sub-pop):not(.pop-cab):not(.pop-ass){display:none!important}
+  body.pop-quadro #p-pop .pop-ass{margin-top:60px;break-inside:avoid}
+
+  /* --- Aba Relatorio --- */
+  body.print-rel .app-content{padding:0}
+  body.print-rel .rel-doc .pop-ass{break-inside:avoid}
+  body.print-rel .rel-doc tr{break-inside:avoid; page-break-inside:avoid}
+
+  /* --- Aba Guia --- */
+  body.print-guia .painel{display:none!important}
+  body.print-guia #p-guia{display:block!important; page: doc}
+  body.print-guia .app-content{padding:0}
+
+  /* --- Consulta do QR: imprime a propria consulta --- */
+  body.modo-viewer .viewer{display:block!important; page: doc; padding:0}
+  body.modo-viewer .v-rodape a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+</defs></svg>
+
+<div class="header-wrap">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon"><img src="data:image/png;base64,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" alt="ONS OdontoTécnica"></div>
+      <div class="brand-text"><strong>ONS CME PLUS</strong><span>Etiquetas e rastreabilidade</span></div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-topbar" id="btnAjuda"><svg class="i"><use href="#i-help"/></svg><span class="rot">Guia</span></button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Seções do app">
+    <button type="button" class="tab ativa" role="tab" data-tab="etq" aria-selected="true"><svg class="i"><use href="#i-tag"/></svg> Etiquetas</button>
+    <button type="button" class="tab" role="tab" data-tab="rast" aria-selected="false"><svg class="i"><use href="#i-list"/></svg> <span class="t-l">Rastreabilidade</span><span class="t-c">Rastreio</span> <span class="cont" id="contRast">0</span></button>
+    <button type="button" class="tab" role="tab" data-tab="pop" aria-selected="false"><svg class="i"><use href="#i-shield"/></svg> POP</button>
+    <button type="button" class="tab" role="tab" data-tab="guia" aria-selected="false"><svg class="i"><use href="#i-book"/></svg> Guia <span class="rt-longo">dos campos</span></button>
+  </nav>
+</div>
+
+<main class="app-content">
+
+<!-- ====================== 1. ETIQUETAS ====================== -->
+<section class="painel ativo" id="p-etq">
+  <div class="panel-header">
+    <h1><svg class="i"><use href="#i-box"/></svg> Etiquetas CME</h1>
+    <span class="sub">Identificação de pacotes esterilizados — RDC Anvisa 1.002/2025, art. 81</span>
+    <button type="button" class="btn btn-outline btn-sm espaco" id="btnPrev" aria-pressed="true"></button>
+  </div>
+
+  <div class="layout">
+    <div class="col-form">
+      <div class="section">
+        <div class="section-title"><svg class="i"><use href="#i-tag"/></svg> Etiqueta</div>
+        <div class="campos c1">
+          <div class="form-group">
+            <div class="rot-linha"><label for="tamanho">Tamanho da etiqueta (folha A4)</label><button type="button" class="ajuda-btn" data-aj="tamanho" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-tamanho"></div>
+            <select id="tamanho" class="input">
+              <option value="tam-60x40">60 × 40 mm — 18 por folha</option>
+              <option value="tam-50x30">50 × 30 mm — 24 por folha</option>
+              <option value="tam-92x35">92 × 35 mm — 14 por folha</option>
+              <option value="tam-35x22">35 × 22 mm (mini) — 55 por folha</option>
+            </select>
+          </div>
+        </div>
+        <div class="rot-linha" style="margin-bottom:6px"><span class="rot-mini" style="margin:0">Conteúdo</span><button type="button" class="ajuda-btn" data-aj="opcoes" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+        <div class="dica-campo" id="aj-opcoes"></div>
+        <div class="opcoes">
+          <label class="chip"><input type="checkbox" id="chkTexto" checked> Texto padrão RDC</label>
+          <label class="chip"><input type="checkbox" id="chkQR" checked> QR Code</label>
+        </div>
+        <div class="aviso" id="avisoMini">Etiqueta mini: usa o formato compacto (QR + lote e validade). Para ver todos os textos, use 50 × 30 mm ou maior.</div>
+        <div class="qr-info" id="qrInfo"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><svg class="i"><use href="#i-edit"/></svg> Dados da esterilização</div>
+        <div class="campos c1">
+          <div class="form-group">
+            <div class="rot-linha"><label for="clinica">Nome da clínica / consultório *</label><button type="button" class="ajuda-btn" data-aj="clinica" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-clinica"></div>
+            <input type="text" id="clinica" maxlength="50" class="input" autocomplete="organization" placeholder="Ex.: Clínica Sorriso">
+          </div>
+          <div class="form-group">
+            <div class="rot-linha"><label for="material">Material / instrumental do pacote *</label><button type="button" class="ajuda-btn" data-aj="material" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-material"></div>
+            <input type="text" id="material" maxlength="60" class="input" autocomplete="off" placeholder="Toque para ver sugestões ou digite">
+            <div class="cats" id="cats" role="tablist" aria-label="Categorias de material"></div>
+            <div class="sug" id="sug"></div>
+          </div>
+        </div>
+        <div class="campos">
+          <div class="form-group">
+            <div class="rot-linha"><label for="qtd">Qtd. de etiquetas</label><button type="button" class="ajuda-btn" data-aj="qtd" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-qtd"></div>
+            <input type="number" id="qtd" class="input" value="1" min="1" max="500" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <div class="rot-linha"><label for="dataEst">Data da esterilização *</label><button type="button" class="ajuda-btn" data-aj="dataEst" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-dataEst"></div>
+            <input type="date" id="dataEst" class="input">
+          </div>
+        </div>
+        <div class="campos">
+          <div class="form-group">
+            <div class="rot-linha"><label for="prazo">Validade</label><button type="button" class="ajuda-btn" data-aj="prazo" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-prazo"></div>
+            <select id="prazo" class="input">
+              <option value="m6">6 meses (padrão — art. 82)</option>
+              <option value="d90">90 dias</option>
+              <option value="d30">30 dias</option>
+              <option value="d7">7 dias</option>
+              <option value="dx">Outro prazo (dias)…</option>
+            </select>
+          </div>
+          <div class="form-group" id="boxDias" style="display:none"><label for="prazoDias">Prazo em dias</label><input type="number" id="prazoDias" class="input" value="60" min="1" max="730" inputmode="numeric"></div>
+        </div>
+        <p class="dica" style="margin:-4px 0 12px">Validade até: <b id="valPrev">—</b>. Use o prazo definido no POP do seu serviço; sem validação própria, a norma fixa <b>6 meses</b>.</p>
+        <div class="campos">
+          <div class="form-group">
+            <div class="rot-linha"><label for="lote">Lote da carga *</label><button type="button" class="ajuda-btn" data-aj="lote" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-lote"></div>
+            <input type="text" id="lote" maxlength="24" class="input" autocomplete="off" placeholder="Ex.: AUT1-241224-01">
+          </div>
+          <div class="form-group">
+            <div class="rot-linha"><label for="autoclave">Autoclave</label><button type="button" class="ajuda-btn" data-aj="autoclave" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-autoclave"></div>
+            <input type="text" id="autoclave" maxlength="16" class="input" autocomplete="off" placeholder="Ex.: AUT-01">
+          </div>
+          <div class="form-group">
+            <div class="rot-linha"><label for="resp">Responsável pelo preparo *</label><button type="button" class="ajuda-btn" data-aj="resp" aria-expanded="false" aria-label="Explicação deste campo">?</button></div>
+            <div class="dica-campo" id="aj-resp"></div>
+            <input type="text" id="resp" maxlength="40" class="input" autocomplete="name" placeholder="Nome do responsável">
+          </div>
+        </div>
+
+        <details class="ciclo" id="detCiclo">
+          <summary><svg class="i"><use href="#i-clip"/></svg> Registro do ciclo (art. 91) — recomendado</summary>
+          <div class="in">
+            <p class="dica" style="margin:0 0 10px">Estes dados não saem na etiqueta: ficam na aba <b>Rastreabilidade</b> (a norma exige o registro de cada carga e a guarda por 5 anos).</p>
+            <div class="campos">
+              <div class="form-group"><div class="rot-linha"><label for="oper">Operador da autoclave</label><button type="button" class="ajuda-btn" data-aj="oper" aria-expanded="false" aria-label="Explicação deste campo">?</button></div><div class="dica-campo" id="aj-oper"></div><input type="text" id="oper" class="input" autocomplete="off" placeholder="Se for outra pessoa"></div>
+              <div class="form-group"><div class="rot-linha"><label for="temp">Temperatura (°C)</label><button type="button" class="ajuda-btn" data-aj="ciclo" aria-expanded="false" aria-label="Explicação deste campo">?</button></div><div class="dica-campo" id="aj-ciclo"></div><input type="text" id="temp" class="input" inputmode="decimal" placeholder="Ex.: 134"></div>
+              <div class="form-group"><label for="tempo">Tempo (min)</label><input type="text" id="tempo" class="input" inputmode="decimal" placeholder="Ex.: 4"></div>
+              <div class="form-group"><label for="pressao">Pressão (bar/kgf)</label><input type="text" id="pressao" class="input" inputmode="decimal" placeholder="Ex.: 2,1"></div>
+            </div>
+            <div class="campos">
+              <div class="form-group"><div class="rot-linha"><label for="quimico">Integrador químico (tipo 5/6)</label><button type="button" class="ajuda-btn" data-aj="quimico" aria-expanded="false" aria-label="Explicação deste campo">?</button></div><div class="dica-campo" id="aj-quimico"></div>
+                <select id="quimico" class="input"><option value="">Não registrado</option><option>Conforme</option><option>Não conforme</option></select></div>
+              <div class="form-group"><div class="rot-linha"><label for="biologico">Indicador biológico</label><button type="button" class="ajuda-btn" data-aj="biologico" aria-expanded="false" aria-label="Explicação deste campo">?</button></div><div class="dica-campo" id="aj-biologico"></div>
+                <select id="biologico" class="input"><option value="">Não se aplica neste ciclo</option><option>Aguardando leitura</option><option>Negativo (conforme)</option><option>Positivo (não conforme)</option></select></div>
+              <div class="form-group"><div class="rot-linha"><label for="bd">Teste Bowie &amp; Dick</label><button type="button" class="ajuda-btn" data-aj="bd" aria-expanded="false" aria-label="Explicação deste campo">?</button></div><div class="dica-campo" id="aj-bd"></div>
+                <select id="bd" class="input"><option value="">Não se aplica</option><option>Conforme</option><option>Não conforme</option></select></div>
+            </div>
+            <div class="campos c1"><div class="form-group"><label for="obs">Observações do ciclo</label><input type="text" id="obs" class="input" autocomplete="off" placeholder="Ex.: ciclo repetido por falha de selagem"></div></div>
+          </div>
+        </details>
+
+        <div class="acoes-wrap">
+          <div class="acoes">
+            <button type="button" class="btn btn-success" id="btnSalvar"><svg class="i"><use href="#i-plus"/></svg> Salvar na folha</button>
+            <button type="button" class="btn btn-primary" id="btnImprimir"><svg class="i"><use href="#i-printer"/></svg> Imprimir (A4)</button>
+          </div>
+        </div>
+        <p class="dica" style="margin:8px 0 10px">Ao salvar, a etiqueta entra na folha e a carga é registrada na aba <b>Rastreabilidade</b>.</p>
+        <div class="acoes">
+          <button type="button" class="btn btn-outline" id="btnNova"><svg class="i"><use href="#i-refresh"/></svg> Gerar nova</button>
+          <button type="button" class="btn btn-danger" id="btnLimpar"><svg class="i"><use href="#i-trash"/></svg> Limpar folha</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><svg class="i"><use href="#i-check"/></svg> Itens na folha <span class="direita" id="resumo">0 etiquetas</span></div>
+        <div id="lista"></div>
+      </div>
+    </div>
+
+    <div class="col-prev">
+      <div class="prev-box">
+        <div class="prev-topo"><span class="info"><svg class="i"><use href="#i-file"/></svg> Pré-visualização <small id="infoFolhas"></small></span></div>
+        <div id="escala"><div id="paginas"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== 2. RASTREABILIDADE ====================== -->
+<section class="painel" id="p-rast">
+  <div class="panel-header">
+    <h1><svg class="i"><use href="#i-list"/></svg> Rastreabilidade</h1>
+    <span class="sub">Registro de cada carga esterilizada — RDC 1.002/2025, arts. 91 e 92 (guardar por, no mínimo, 5 anos)</span>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="barra-rast">
+    <input type="search" id="rBusca" class="input" placeholder="Buscar por lote, material, operador, autoclave…" aria-label="Buscar registros">
+    <select id="rFiltro" class="input" aria-label="Filtrar registros">
+      <option value="">Todas as cargas</option>
+      <option value="pend">Aguardando leitura do biológico</option>
+      <option value="nok">Com não conformidade</option>
+      <option value="30">Últimos 30 dias</option>
+    </select>
+  </div>
+  <div class="botoes" style="margin-bottom:12px">
+    <button type="button" class="btn btn-outline btn-sm" id="rCsv"><svg class="i"><use href="#i-download"/></svg> Exportar CSV</button>
+    <button type="button" class="btn btn-outline btn-sm" id="rRel"><svg class="i"><use href="#i-printer"/></svg> Imprimir relatório</button>
+    <button type="button" class="btn btn-outline btn-sm" id="rBackup"><svg class="i"><use href="#i-download"/></svg> Backup (arquivo)</button>
+    <button type="button" class="btn btn-outline btn-sm" id="rRestaurar"><svg class="i"><use href="#i-upload"/></svg> Restaurar backup</button>
+    <input type="file" id="rArquivo" accept="application/json,.json" style="display:none">
+  </div>
+  <div class="tab-wrap"><div id="rTabela"></div></div>
+  <p class="nota">Os registros ficam <b>somente neste aparelho</b>. Como a norma exige guardar por 5 anos, baixe o <b>Backup</b> com frequência e guarde o arquivo em outro lugar (e-mail, Drive, pen drive). Para trocar de aparelho, use “Restaurar backup”.</p>
+</section>
+
+<!-- ====================== 3. POP ====================== -->
+<section class="painel" id="p-pop">
+  <div class="panel-header">
+    <h1><svg class="i"><use href="#i-shield"/></svg> POP — Identificação e rastreabilidade</h1>
+    <span class="sub">Modelo de apoio para a série de documentos do serviço (RDC 1.002/2025, arts. 57, 110 e 111)</span>
+  </div>
+  <div class="section">
+    <div class="section-title"><svg class="i"><use href="#i-edit"/></svg> Dados do serviço (saem no cabeçalho do POP)</div>
+    <div class="pop-campos">
+      <div class="form-group"><label for="pClinica">Serviço / clínica</label><input type="text" id="pClinica" class="input" autocomplete="organization"></div>
+      <div class="form-group"><label for="pCnpj">CNPJ</label><input type="text" id="pCnpj" class="input" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+      <div class="form-group"><label for="pSetor">Setor / local</label><input type="text" id="pSetor" class="input" placeholder="Ex.: Bancada de processamento de DM"></div>
+      <div class="form-group"><label for="pRt">Responsável técnico (RT)</label><input type="text" id="pRt" class="input" autocomplete="name"></div>
+      <div class="form-group"><label for="pCro">CRO do RT</label><input type="text" id="pCro" class="input" placeholder="Ex.: CRO-MG 00000"></div>
+      <div class="form-group"><label for="pRl">Responsável legal (RL)</label><input type="text" id="pRl" class="input" autocomplete="name"></div>
+      <div class="form-group"><label for="pAuto">Autoclave(s)</label><input type="text" id="pAuto" class="input" placeholder="Marca, modelo, volume da câmara"></div>
+      <div class="form-group"><label for="pData">Data de elaboração</label><input type="date" id="pData" class="input"></div>
+      <div class="form-group"><label for="pVersao">Versão</label><input type="text" id="pVersao" class="input" value="01"></div>
+    </div>
+    <p class="dica" style="margin-top:10px">O <b>prazo de validade</b> do POP vem da aba Etiquetas (campo “Validade”). A próxima revisão é calculada em 2 anos (art. 111, IV).</p>
+  </div>
+  <div class="pop-bar no-print">
+    <button type="button" class="btn btn-primary" id="popImprimir"><svg class="i"><use href="#i-printer"/></svg> Imprimir POP completo</button>
+    <button type="button" class="btn btn-primary" id="popImprimirQuadro"><svg class="i"><use href="#i-printer"/></svg> Imprimir só o quadro</button>
+    <button type="button" class="btn btn-outline" id="popEditar"><svg class="i"><use href="#i-edit"/></svg> <span>Editar o texto</span></button>
+    <button type="button" class="btn btn-danger btn-sm" id="popRestaurar"><svg class="i"><use href="#i-refresh"/></svg> Restaurar texto-modelo</button>
+  </div>
+  <div class="pop-doc" id="popDoc"></div>
+</section>
+
+<!-- ====================== 4. GUIA ====================== -->
+<section class="painel" id="p-guia">
+  <div class="panel-header">
+    <h1><svg class="i"><use href="#i-book"/></svg> Guia: como usar e o que a norma exige</h1>
+    <span class="sub">Explicação de cada campo, regras da Anvisa e dúvidas frequentes</span>
+  </div>
+  <div class="guia">
+    <div class="g-card">
+      <h2>Como usar em 5 passos</h2>
+      <ol>
+        <li><b>Preencha</b> a clínica, o material do pacote, a data, o lote e o responsável (campos com *).</li>
+        <li>Toque em <b>Salvar na folha</b>: a etiqueta entra na folha A4 e a carga é registrada.</li>
+        <li>Repita para cada tipo de pacote da mesma carga (use o <b>mesmo lote</b>).</li>
+        <li><b>Imprima</b> em A4, escala 100%, sem margens, em etiquetas adesivas próprias para autoclave.</li>
+        <li>Quando sair o resultado do indicador biológico, abra a carga em <b>Rastreabilidade</b> e atualize.</li>
+      </ol>
+    </div>
+    <div class="g-card" id="guiaCampos"></div>
+    <div class="g-card">
+      <h2>Regras da Anvisa em resumo</h2>
+      <p style="margin-top:0">Texto base: <b>RDC Anvisa nº 1.002/2025</b> (boas práticas para serviços odontológicos, publicada em 16/12/2025; o prazo de 360 dias para adequação, art. 182, terminou em 11/12/2026. Há decisão judicial provisória suspendendo parte das adequações de estrutura e equipamentos, arts. 13 a 42, para serviços já em funcionamento: confirme a situação atual). Esterilizadores acima de 60 litros seguem a RDC 15/2012 (art. 93).</p>
+      <ul>
+        <li><b>Art. 78:</b> todo pacote que vai à esterilização leva indicador tipo 1 na embalagem. Não feche a embalagem com fita zebrada (art. 75, §3º).</li>
+        <li><b>Art. 79:</b> a etiqueta vai sobre a embalagem; no papel grau cirúrgico, sobre a <b>face plástica</b>. Escrever direto na embalagem só com caneta aprovada para esterilização e antes do ciclo.</li>
+        <li><b>Art. 80:</b> a etiqueta deve ficar legível e colada durante a esterilização, o armazenamento e até o uso.</li>
+        <li><b>Art. 81:</b> conteúdo mínimo: data da esterilização, nome do responsável pelo preparo, lote da carga e identificação dos materiais (se a embalagem não for transparente).</li>
+        <li><b>Art. 82:</b> validade definida pelo serviço com validação científica; sem ela, <b>6 meses</b> desde o processamento, com embalagem íntegra, seca e bem guardada. O prazo vai no POP. Houve suspeita de violação ou umidade? <b>Reprocesse</b>.</li>
+        <li><b>Arts. 88 a 90:</b> Bowie &amp; Dick no primeiro ciclo do dia (autoclave com bomba de vácuo); pacote teste com biológico + integrador 5/6 toda semana, no primeiro ciclo do dia; nos demais ciclos, integrador 5/6.</li>
+        <li><b>Arts. 91 e 92:</b> registrar cada carga (data, lote, autoclave, resultado do teste, relação de pacotes, operador e tempo/temperatura/pressão) e guardar por <b>5 anos</b>.</li>
+        <li><b>Art. 102:</b> guardar os esterilizados em local exclusivo, seco, longe de luz solar direta e de sifão de pia. Pacote violado, sujo, amassado ou molhado não se usa.</li>
+        <li><b>Art. 104:</b> o transporte de material processado é em recipiente fechado e identificado, sem perder a etiqueta nem a integridade da embalagem.</li>
+      </ul>
+    </div>
+    <div class="g-card">
+      <h2>Como funciona o QR Code</h2>
+      <p style="margin-top:0">O QR Code de cada etiqueta abre a <b>tela de consulta do pacote</b> neste mesmo app: clínica, material, datas, lote, autoclave, responsável e se o pacote está <b>dentro do prazo ou vencido</b>. Os dados vão dentro do próprio QR, então a consulta funciona em qualquer celular, sem cadastro.</p>
+      <ul>
+        <li>Se o aparelho que lê for o mesmo onde o ciclo foi registrado, a tela mostra também os testes e parâmetros daquele ciclo.</li>
+        <li>O QR só abre a tela de consulta se o app estiver publicado em um endereço da internet (https). Em arquivo local, o QR sai em modo texto.</li>
+        <li>A etiqueta continua tendo os textos impressos, porque a norma exige as informações na etiqueta (art. 81).</li>
+      </ul>
+    </div>
+    <div class="g-card">
+      <h2>Perguntas frequentes</h2>
+      <h3>Posso imprimir em papel comum?</h3>
+      <p>A etiqueta precisa se manter legível e colada até o uso (art. 80). Papel comum não resiste ao vapor; use etiquetas adesivas próprias para autoclave, de preferência impressas em impressora laser.</p>
+      <h3>Troquei de celular. E agora?</h3>
+      <p>Na aba Rastreabilidade, baixe o <b>Backup</b> no aparelho antigo e use <b>Restaurar backup</b> no novo.</p>
+      <h3>O mesmo lote pode ter vários materiais?</h3>
+      <p>Sim. O lote identifica a <b>carga</b> (o ciclo da autoclave); todos os pacotes do ciclo compartilham o lote. Cada ciclo novo tem um lote novo (art. 91, §2º).</p>
+      <h3>A etiqueta saiu cortada na impressão.</h3>
+      <p>Use A4, escala 100% (não “ajustar à página”) e margens “nenhuma”. Faça sempre uma folha de teste antes de uma tiragem grande.</p>
+      <h3>Isto substitui o responsável técnico?</h3>
+      <p>Não. É uma ferramenta de apoio. O cumprimento da norma e do POP é do estabelecimento e do seu responsável técnico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- relatório (só aparece na impressão) -->
+<div id="relatorio"></div>
+
+<!-- ====================== TELA DE CONSULTA DO QR CODE ====================== -->
+<section class="viewer" id="viewer" aria-live="polite"></section>
+</main>
+
+<div class="modal-ov" id="modalCarga" role="dialog" aria-modal="true" aria-labelledby="mcTit"><div class="modal" id="mcCorpo"></div></div>
+
+<footer class="rodape">
+  <div>Ferramenta de apoio oferecida por <b>ONS OdontoTécnica</b> — manutenção de equipamentos odontológicos · <a href="https://wa.me/5535920004813" target="_blank" rel="noopener">WhatsApp (35) 9 2000-4813</a></div>
+  <div class="peq">Os dados ficam salvos somente neste aparelho. O cumprimento da RDC Anvisa 1.002/2025 e do POP do serviço é de responsabilidade do estabelecimento e de seu responsável técnico.</div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const QREncoder = (function() {
+  const EXP = new Array(512);
+  const LOG = new Array(256);
+  let v = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = v;
+    LOG[v] = i;
+    v <<= 1;
+    if (v & 256) v ^= 285;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+  function gfMul(a, b) {
+    return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+  }
+
+  function polyMul(p1, p2) {
+    const res = new Array(p1.length + p2.length - 1).fill(0);
+    for (let i = 0; i < p1.length; i++) {
+      for (let j = 0; j < p2.length; j++) {
+        res[i + j] ^= gfMul(p1[i], p2[j]);
+      }
+    }
+    return res;
+  }
+
+  function rsGenerator(nsym) {
+    let g = [1];
+    for (let i = 0; i < nsym; i++) g = polyMul(g, [1, EXP[i]]);
+    return g;
+  }
+
+  function rsEncode(data, nsym) {
+    const gen = rsGenerator(nsym);
+    const res = data.concat(new Array(nsym).fill(0));
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          res[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  // Tabela de capacidades Nível L (Versões 1 a 10): [dataBytes, totalCodewords, ecPerBlock, numBlocks1, dataPerBlock1, numBlocks2, dataPerBlock2]
+  const VERSIONS = [
+    null,
+    [17,  26,  7,  1, 19, 0, 0],  // V1 (21x21)
+    [32,  44,  10, 1, 34, 0, 0],  // V2 (25x25)
+    [53,  70,  15, 1, 55, 0, 0],  // V3 (29x29)
+    [78,  100, 20, 1, 80, 0, 0],  // V4 (33x33)
+    [106, 134, 26, 1, 108, 0, 0], // V5 (37x37)
+    [134, 172, 18, 2, 68, 0, 0],  // V6 (41x41)
+    [154, 196, 20, 2, 78, 0, 0],  // V7 (45x45)
+    [192, 242, 24, 2, 97, 0, 0],  // V8 (49x49)
+    [230, 292, 30, 2, 116, 0, 0], // V9 (53x53)
+    [271, 346, 18, 2, 68, 2, 69]  // V10 (57x57)
+  ];
+
+  const ALIGN_POS = [
+    null, [], [6,18], [6,22], [6,26], [6,30], [6,34],
+    [6,22,38], [6,24,42], [6,26,46], [6,28,50]
+  ];
+
+  const FORMAT_INFO_L = [
+    0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976
+  ];
+
+  const VERSION_INFO = [
+    null, null, null, null, null, null, null,
+    0x07c94, 0x085bc, 0x09a99, 0x0a4d3
+  ];
+
+  function createMatrix(text) {
+    const bytes = [];
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      bytes.push(code < 128 ? code : 63);
+    }
+
+    let ver = 1;
+    while (ver <= 10 && bytes.length > VERSIONS[ver][0]) ver++;
+    if (ver > 10) bytes.length = VERSIONS[10][0], ver = 10;
+
+    const [cap, totalCW, ecPerBlock, b1, d1, b2, d2] = VERSIONS[ver];
+    const totalDataCW = b1 * d1 + b2 * d2;
+
+    // Monta fluxo de bits (Byte Mode = 0100)
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+
+    pushBits(4, 4); // Modo Byte
+    pushBits(bytes.length, ver < 10 ? 8 : 16);
+    for (let b of bytes) pushBits(b, 8);
+    pushBits(0, Math.min(4, totalDataCW * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCW = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byte = 0;
+      for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+      dataCW.push(byte);
+    }
+
+    const padBytes = [0xEC, 0x11];
+    let padIdx = 0;
+    while (dataCW.length < totalDataCW) {
+      dataCW.push(padBytes[padIdx % 2]);
+      padIdx++;
+    }
+
+    // Divide em blocos e calcula Reed-Solomon
+    const blocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < b1; i++) {
+      const blk = dataCW.slice(offset, offset + d1);
+      offset += d1;
+      blocks.push(blk);
+      ecBlocks.push(rsEncode(blk, ecPerBlock));
+    }
+    for (let i = 0; i < b2; i++) {
+      const blk = dataCW.slice(offset, offset + d2);
+      offset += d2;
+      blocks.push(blk);
+      ecBlocks.push(rsEncode(blk, ecPerBlock));
+    }
+
+    // Intercala codewords
+    const finalCW = [];
+    const maxDataLen = Math.max(d1, d2);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (let b = 0; b < blocks.length; b++) {
+        if (i < blocks[b].length) finalCW.push(blocks[b][i]);
+      }
+    }
+    for (let i = 0; i < ecPerBlock; i++) {
+      for (let b = 0; b < ecBlocks.length; b++) {
+        finalCW.push(ecBlocks[b][i]);
+      }
+    }
+
+    const size = ver * 4 + 17;
+    const mat = Array.from({ length: size }, () => new Array(size).fill(null));
+    const isFunc = Array.from({ length: size }, () => new Array(size).fill(false));
+
+    const setMod = (r, c, val, func = true) => {
+      if (r >= 0 && r < size && c >= 0 && c < size) {
+        mat[r][c] = val ? 1 : 0;
+        if (func) isFunc[r][c] = true;
+      }
+    };
+
+    // Padrões de localização (Finder + Separadores)
+    const drawFinder = (r, c) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const on = (dr >= 0 && dr <= 6 && (dc === 0 || dc === 6)) ||
+                     (dc >= 0 && dc <= 6 && (dr === 0 || dr === 6)) ||
+                     (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+          setMod(r + dr, c + dc, on);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, size - 7);
+    drawFinder(size - 7, 0);
+
+    // Padrões de alinhamento
+    const apos = ALIGN_POS[ver];
+    for (let r of apos) {
+      for (let c of apos) {
+        if (isFunc[r][c]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const on = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+            setMod(r + dr, c + dc, on);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      setMod(6, i, i % 2 === 0);
+      setMod(i, 6, i % 2 === 0);
+    }
+
+    // Reserva áreas de formato e versão
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) { isFunc[8][i] = true; isFunc[i][8] = true; }
+    }
+    for (let i = 0; i < 8; i++) {
+      isFunc[8][size - 1 - i] = true;
+      isFunc[size - 1 - i][8] = true;
+    }
+    setMod(size - 8, 8, 1); // Dark module
+
+    if (ver >= 7) {
+      const vbits = VERSION_INFO[ver];
+      for (let i = 0; i < 18; i++) {
+        const bit = (vbits >> i) & 1;
+        const r = Math.floor(i / 3);
+        const c = size - 11 + (i % 3);
+        setMod(r, c, bit);
+        setMod(c, r, bit);
+      }
+    }
+
+    // Preenche dados em zigue-zague (Máscara 0: (r + c) % 2 === 0)
+    const allBits = [];
+    for (let cw of finalCW) {
+      for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+    }
+
+    let bitIdx = 0;
+    let up = true;
+    for (let col = size - 1; col >= 1; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < size; i++) {
+        const row = up ? (size - 1 - i) : i;
+        for (let dx = 0; dx < 2; dx++) {
+          const c = col - dx;
+          if (!isFunc[row][c]) {
+            let b = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+            if ((row + c) % 2 === 0) b ^= 1; // Máscara 0
+            mat[row][c] = b;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Escreve Format Info (Nível L, Máscara 0)
+    const fmt = FORMAT_INFO_L[0];
+    for (let i = 0; i < 15; i++) {
+      const bit = (fmt >> i) & 1;
+      if (i < 6) mat[i][8] = bit;
+      else if (i < 8) mat[i + 1][8] = bit;
+      else mat[size - 15 + i][8] = bit;
+
+      if (i < 8) mat[8][size - 1 - i] = bit;
+      else if (i < 9) mat[8][15 - i] = bit;
+      else mat[8][14 - i] = bit;
+    }
+
+    return mat;
+  }
+
+  function renderToImage(text, sizePx) {
+    const mat = createMatrix(text);
+    const n = mat.length;
+    const quiet = 2;
+    const total = n + quiet * 2;
+    const scale = Math.max(2, Math.floor(sizePx / total));
+    const dim = total * scale;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = dim;
+    canvas.height = dim;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, dim, dim);
+
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (mat[r][c] === 1) {
+          ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+        }
+      }
+    }
+
+    const img = document.createElement('img');
+    img.src = canvas.toDataURL('image/png');
+    img.style.width = sizePx + 'px';
+    img.style.height = sizePx + 'px';
+    img.style.imageRendering = 'pixelated';
+    return img;
+  }
+
+    /* QR em vetor (SVG): nítido em qualquer tamanho de impressão */
+  function svg(text, sizePx) {
+    const mat = createMatrix(text);
+    const n = mat.length, q = 2, t = n + q * 2;
+    let d = '';
+    for (let r = 0; r < n; r++) {
+      let c = 0;
+      while (c < n) {
+        if (mat[r][c] === 1) {
+          const s0 = c;
+          while (c < n && mat[r][c] === 1) c++;
+          d += 'M' + (s0 + q) + ' ' + (r + q) + 'h' + (c - s0) + 'v1h-' + (c - s0) + 'z';
+        } else c++;
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + t + ' ' + t + '" width="' + sizePx + '" height="' + sizePx + '" shape-rendering="crispEdges"><rect width="' + t + '" height="' + t + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+
+  return { renderToImage, svg };
+})();
+/* ============================================================================
+   ONS CME PLUS — independente: não lê dados de nenhum outro app.
+   ============================================================================ */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function limpaHTML(h){
+  const ok=['H3','H4','P','UL','OL','LI','B','STRONG','I','EM','U','SMALL','SPAN','BR','DIV'];
+  const doc=new DOMParser().parseFromString(String(h),'text/html');
+  const passa=n=>[...n.childNodes].map(x=>{
+    if(x.nodeType===3)return esc(x.textContent);
+    if(x.nodeType!==1||['SCRIPT','STYLE','IFRAME','OBJECT','TEMPLATE','SVG','MATH'].includes(x.tagName.toUpperCase()))return '';
+    if(!ok.includes(x.tagName))return passa(x);
+    const t=x.tagName.toLowerCase(),c=x.getAttribute('class')==='art'?' class="art"':'';
+    return t==='br'?'<br>':'<'+t+c+'>'+passa(x)+'</'+t+'>';}).join('');
+  return passa(doc.body);
+}
+/* força tipos esperados nos dados vindos de um arquivo de backup */
+function limpaDados(v,k){
+  if(Array.isArray(v))return v.map(x=>limpaDados(x,k));
+  if(v&&typeof v==='object'){const o={};Object.keys(v).forEach(n=>{o[n]=limpaDados(v[n],n);});return o;}
+  if(k==='qtd')return Math.min(500,Math.max(1,parseInt(v)||1));
+  if(k==='seq')return parseInt(v)||1;
+  if(k==='id')return typeof v==='number'?v:String(v).replace(/[^a-z0-9]/gi,'');
+  if(k==='tamanho')return /^tam-(60x40|50x30|92x35|35x22)$/.test(v)?v:'tam-60x40';
+  if(k==='baseUrl')return /^https?:\/\//i.test(v)?String(v):'';
+  if(k==='html')return v===null?null:limpaHTML(v);
+  return v;
+}
+const ascii=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,'');
+const norm=s=>ascii(s).toLowerCase().trim();
+const p2=n=>String(n).padStart(2,'0');
+const KF='cme_folha',KC='cme_cfg',KM='cme_mem',KV='cme_visto',KR='cme_cargas',KP='cme_pop';
+const TAM={'tam-60x40':{cap:18,qr:80,qrSo:104},'tam-50x30':{cap:24,qr:66,qrSo:78},'tam-92x35':{cap:14,qr:82,qrSo:92},'tam-35x22':{cap:55,qr:60,qrSo:60}};
+
+/* ---------- datas (horário local, sem erro de fuso) ---------- */
+const toISO=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const hojeISO=()=>toISO(new Date());
+const fmtBR=d=>p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear();
+const isoBR=iso=>{if(!iso)return '';const [y,m,d]=iso.split('-');return d+'/'+m+'/'+y;};
+const isoDate=iso=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d);};
+const yymmdd=iso=>iso.slice(2,4)+iso.slice(5,7)+iso.slice(8,10);
+const deYymmdd=s=>/^\d{6}$/.test(s)?('20'+s.slice(0,2)+'-'+s.slice(2,4)+'-'+s.slice(4,6)):'';
+function diasAte(iso){const h=new Date();h.setHours(0,0,0,0);return Math.round((isoDate(iso)-h)/864e5);}
+
+/* ---------- texto de ajuda de cada campo (usado nos "?" do formulário e no Guia) ---------- */
+const AJUDA={
+ tamanho:{t:'Tamanho da etiqueta',x:'Escolha o tamanho do papel adesivo que você tem. O app organiza as etiquetas em folhas A4 (cabem 18, 24, 14 ou 55 por folha) e abre uma nova folha quando enche. A etiqueta mini usa formato compacto.',a:'',e:'60 × 40 mm é um bom tamanho para kits.',o:false},
+ opcoes:{t:'Texto padrão e QR Code',x:'O texto padrão imprime os dados legíveis a olho nu. O QR Code abre a ficha digital do pacote no celular. Deixe o texto ligado: a norma exige as informações na etiqueta; o QR é um complemento.',a:'Art. 81',e:'',o:false},
+ clinica:{t:'Nome da clínica / consultório',x:'Nome do serviço que processou o pacote. Sai no topo da etiqueta e na ficha do QR. Ajuda a identificar a origem quando há mais de uma unidade ou consultório compartilhado.',a:'Não é item mínimo do art. 81, mas identifica a origem do pacote.',e:'Clínica Sorriso',o:true},
+ material:{t:'Material / instrumental do pacote',x:'Diga o que há dentro do pacote, com nomes padronizados. Toque numa sugestão ou digite. Se a embalagem não for transparente, identificar o conteúdo é obrigatório.',a:'Art. 81, IV',e:'Kit clínico básico; Caneta de alta rotação',o:true},
+ qtd:{t:'Quantidade de etiquetas',x:'Quantas etiquetas iguais imprimir: uma por pacote. Cada etiqueta recebe a numeração #n/total.',a:'',e:'Carga com 6 kits iguais: digite 6.',o:false},
+ dataEst:{t:'Data da esterilização',x:'Dia em que o ciclo foi feito na autoclave. É o ponto de partida do prazo de validade e item obrigatório da etiqueta.',a:'Art. 81, I e art. 82, §1º',e:'',o:true},
+ prazo:{t:'Validade',x:'Prazo da esterilidade, definido pelo seu serviço com validação científica (estudo próprio ou consultoria). Sem validação, valem 6 meses contados do processamento, desde que a embalagem esteja íntegra, seca e bem guardada. Registre o prazo adotado no POP. A data limite de uso não pode passar da validade da embalagem. Houve suspeita de violação ou umidade? Reprocesse antes de usar.',a:'Art. 82 e parágrafos',e:'',o:false},
+ lote:{t:'Lote da carga',x:'Código da carga: todos os pacotes que foram juntos no mesmo ciclo têm o mesmo lote, e cada ciclo tem um lote único (nunca repita). Com ele você encontra todos os pacotes de um ciclo se houver falha. Sugestão: autoclave + data + número do ciclo.',a:'Art. 81, III e art. 91, II e §2º',e:'AUT1-241224-01',o:true},
+ autoclave:{t:'Autoclave',x:'Nome ou código do equipamento. É obrigatório no registro do ciclo quando o serviço tem mais de uma autoclave; mesmo com uma só, ajuda a rastrear.',a:'Art. 91, III',e:'AUT-01',o:false},
+ resp:{t:'Responsável pelo preparo',x:'Nome de quem preparou e embalou o pacote (de preferência o nome, não só as iniciais). É item mínimo da etiqueta.',a:'Art. 81, II',e:'Maria Souza',o:true},
+ oper:{t:'Operador da autoclave',x:'Quem operou a autoclave neste ciclo. Se for a mesma pessoa do preparo, deixe em branco: o app usa o responsável pelo preparo.',a:'Art. 91, VI',e:'',o:false},
+ ciclo:{t:'Temperatura, tempo e pressão',x:'Parâmetros físicos do ciclo, lidos no painel ou no comprovante da autoclave. No vapor saturado sob pressão, estes são os parâmetros a registrar.',a:'Art. 91, VII e §1º',e:'134 °C, 4 min, 2,1 bar',o:false},
+ quimico:{t:'Integrador químico (tipo 5 ou 6)',x:'Vai dentro do pacote teste, em todos os ciclos. Registre se o resultado foi conforme. É diferente do indicador tipo 1, que vai do lado de fora de cada pacote.',a:'Arts. 89 e 90',e:'',o:false},
+ biologico:{t:'Indicador biológico',x:'Uma vez por semana, no primeiro ciclo do dia, o pacote teste leva um indicador biológico junto com o integrador. O resultado demora: registre “Aguardando leitura” e atualize depois na aba Rastreabilidade. Resultado positivo: não libere os pacotes da carga (conduta recomendada).',a:'Art. 89',e:'',o:false},
+ bd:{t:'Teste Bowie & Dick',x:'Só para autoclave com bomba de vácuo (pré-vácuo): teste no primeiro ciclo do dia para conferir a remoção do ar da câmara.',a:'Art. 88',e:'',o:false},
+ tipo1:{t:'Indicador tipo 1 (na embalagem)',x:'Fita ou indicador externo em toda embalagem que vai à autoclave. Mostra que o pacote passou por um ciclo, não que está estéril. Não feche papel grau cirúrgico com fita zebrada.',a:'Arts. 78 e 75, §3º',e:'',o:false,soGuia:true},
+ face:{t:'Onde colar a etiqueta',x:'No papel grau cirúrgico, cole a etiqueta na face plástica, não no papel. A etiqueta deve aguentar o ciclo e continuar legível e colada até o uso.',a:'Arts. 79, §2º e 80',e:'',o:false,soGuia:true}
+};
+const ORDEM_GUIA=['tamanho','opcoes','clinica','material','qtd','dataEst','prazo','lote','autoclave','resp','oper','ciclo','quimico','biologico','bd','tipo1','face'];
+
+/* ---------- sugestões de materiais (odontologia) ---------- */
+const MAT_CAT={
+ 'Kits':['Kit clínico básico','Kit de dentística','Kit de endodontia','Kit de periodontia','Kit de cirurgia oral','Kit de exodontia','Kit de implantodontia','Kit de ortodontia','Kit de profilaxia','Kit de sutura','Kit de anestesia','Kit de moldagem'],
+ 'Básico':['Espelho clínico','Sonda exploradora','Pinça clínica','Sonda periodontal','Cabo de espelho','Espátula nº 1','Espátula de inserção','Colher de dentina','Escavador de dentina','Brunidor','Calcador Hollemback','Pinça porta-algodão'],
+ 'Dentística':['Espátula de resina','Pinça Miller','Porta-matriz Tofflemire','Placa de vidro','Cunhas e matrizes','Calcador de amálgama','Porta-amálgama'],
+ 'Periodontia':['Cureta Gracey','Cureta McCall','Foice (scaler)','Ponta de ultrassom','Ponta de jato de bicarbonato','Cureta de Lucas','Sindesmótomo'],
+ 'Endodontia':['Caixa de limas endodônticas','Régua endodôntica','Espaçador digital','Calcador de Paiva','Broca Gates-Glidden','Grampo e arco de Ostby','Pinça porta-grampo','Localizador (ponta)'],
+ 'Cirurgia':['Cabo de bisturi','Descolador Molt','Descolador Freer','Afastador Minnesota','Afastador Farabeuf','Alavanca reta','Alavanca Seldin','Fórceps adulto','Fórceps infantil','Porta-agulha','Tesoura íris','Pinça hemostática','Pinça Allis','Cureta alveolar','Lima para osso','Cânula de aspiração cirúrgica','Cuba de inox','Pacote de gaze','Campo cirúrgico'],
+ 'Peças de mão':['Caneta de alta rotação','Caneta de baixa rotação','Contra-ângulo','Peça reta','Turbina','Micromotor (capa)','Ponta de profilaxia'],
+ 'Brocas':['Estojo de brocas diamantadas','Estojo de brocas carbide','Brocas cirúrgicas','Fresa Zekrya','Broca esférica','Kit de acabamento e polimento'],
+ 'Outros':['Moldeira de aço','Pote dappen','Arco de Young','Abridor de boca','Posicionador radiográfico','Grampo de isolamento','Tesoura reta','Pinça de Adson']
+};
+const MAT_TODOS=Object.values(MAT_CAT).flat();
+
+/* ---------- estado ---------- */
+let itens=[],seq=1,cargas=[],mem={clinica:[],mat:[],aut:[],resp:[]};
+let cfg={tamanho:'tam-60x40',texto:true,qr:true,clinica:'',prazo:'m6',prazoDias:60,autoclave:'',resp:'',previa:true,baseUrl:''};
+let pop={clinica:'',cnpj:'',setor:'',rt:'',cro:'',rl:'',auto:'',data:'',versao:'01',html:null};
+let catAtual='Kits';
+
+function ler(k,pad){try{const v=JSON.parse(localStorage.getItem(k));return v??pad;}catch(e){return pad;}}
+function gravar(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){toast('Não foi possível salvar neste aparelho (armazenamento cheio?).',true);}}
+function salvaTudo(){gravar(KF,{itens,seq});gravar(KC,cfg);gravar(KM,mem);gravar(KR,cargas);gravar(KP,pop);}
+function toast(m,erro){const t=$('toast');t.textContent=m;t.className='toast on'+(erro?' erro':'');clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='toast',3200);}
+
+/* ---------- QR: endereço do app + dados do pacote ---------- */
+function baseAuto(){
+  if(!/^https?:$/.test(location.protocol))return '';
+  if(/^(localhost|127\.|\[::1\])/.test(location.hostname))return '';
+  return location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'');
+}
+const baseURL=()=>cfg.baseUrl||baseAuto();
+function montaURL(it,i){
+  const base=baseURL();
+  const corta=(t,n)=>t.length>n?t.slice(0,n-1)+'.':t;
+  const tent=[[0,50,60,40],[1,50,60,40],[1,32,40,32],[1,24,30,28],[1,14,20,24],[1,8,12,20]];
+  for(const [soAscii,c,m,r] of tent){
+    const F=soAscii?ascii:(x=>String(x||'').normalize('NFC'));
+    const p=new URLSearchParams();
+    p.set('c',corta(F(it.clinica),c));p.set('m',corta(F(it.material),m));
+    p.set('e',yymmdd(it.estISO));p.set('v',yymmdd(it.valISO));p.set('l',ascii(it.lote));
+    if(it.autoclave)p.set('a',ascii(it.autoclave));
+    p.set('r',corta(F(it.resp),r));p.set('n',i+'.'+it.qtd);
+    const u=base+'?'+p.toString();
+    if(u.length<=228)return u;
+  }
+  return base+'?'+new URLSearchParams({e:yymmdd(it.estISO),v:yymmdd(it.valISO),l:ascii(it.lote)}).toString();
+}
+const textoQR=it=>ascii(`CME|MAT:${it.material.slice(0,36)}|EST:${it.est}|VAL:${it.val}|LOTE:${it.lote}|AUT:${it.autoclave}|RESP:${it.resp}`).slice(0,260);
+const conteudoQR=(it,i)=>baseURL()?montaURL(it,i):textoQR(it);
+function atualizaQrInfo(){
+  const b=baseURL(),e=$('qrInfo');
+  if(b){e.className='qr-info';e.innerHTML='O QR Code abre a <b>tela de consulta do pacote</b> em: <b>'+esc(b)+'</b> <button type="button" class="link" id="qrAlt" style="color:var(--azul-claro);margin-left:4px">alterar</button>';}
+  else{e.className='qr-info alerta';e.innerHTML='QR em <b>modo texto</b>: para o QR abrir a tela de consulta, abra o app pelo endereço publicado (https). Se já publicou, <button type="button" class="link" id="qrAlt" style="color:var(--azul-claro)">informe o endereço</button>.';}
+  $('qrAlt').onclick=()=>{
+    const v=prompt('Endereço público do app (ex.: https://seusite.github.io/ons-cme/). Deixe vazio para usar o endereço atual:',cfg.baseUrl||baseAuto()||'https://');
+    if(v===null)return;let u=v.trim();
+    if(u&&!/^https?:\/\//i.test(u)){toast('O endereço precisa começar com https://',true);return;}
+    if(u&&!u.endsWith('/')&&!/\.html?$/i.test(u))u+='/';
+    cfg.baseUrl=u.replace(/index\.html$/i,'');salvaTudo();atualizaQrInfo();renderFolhas();
+  };
+}
+
+/* ---------- validade ---------- */
+function validade(iso){
+  if(!iso)return null;const [y,m,d]=iso.split('-').map(Number);const p=$('prazo').value;
+  if(p==='m6'){const alvo=new Date(y,m-1+6,1);const ult=new Date(y,m-1+6+1,0).getDate();alvo.setDate(Math.min(d,ult));return alvo;}
+  const dias=p==='dx'?Math.max(1,parseInt($('prazoDias').value)||1):parseInt(p.slice(1));
+  return new Date(y,m-1,d+dias);
+}
+function atualizaValPrev(){const v=validade($('dataEst').value);$('valPrev').textContent=v?fmtBR(v):'—';}
+const prazoTexto=()=>{const p=cfg.prazo;return p==='m6'?'6 meses a partir do processamento (art. 82, §1º)':p==='dx'?(cfg.prazoDias+' dias a partir do processamento'):(p.slice(1)+' dias a partir do processamento');};
+
+/* ---------- autocompletar próprio (funciona no celular e no computador) ---------- */
+function lembra(lista,valor){valor=(valor||'').trim();if(!valor)return;const k=valor.toLowerCase();mem[lista]=[valor,...(mem[lista]||[]).filter(x=>x.toLowerCase()!==k)].slice(0,30);}
+function autocompletar(input,fonte,aoEscolher){
+  const wrap=document.createElement('div');wrap.className='ac-wrap';
+  input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+  const box=document.createElement('div');box.className='ac-lista';box.setAttribute('role','listbox');
+  wrap.appendChild(box);
+  let sel=-1;
+  const lista=()=>{const q=norm(input.value);return fonte().filter(v=>!q||norm(v).includes(q)).slice(0,60);};
+  function mostra(){
+    const L=lista();
+    if(!L.length||(L.length===1&&norm(L[0])===norm(input.value))){box.style.display='none';return;}
+    box.innerHTML=L.map((v,i)=>'<button type="button" class="ac-item" role="option" data-i="'+i+'">'+esc(v)+'</button>').join('');
+    box.style.display='block';sel=-1;
+  }
+  const fecha=()=>{box.style.display='none';};
+  input.addEventListener('focus',mostra);input.addEventListener('input',mostra);input.addEventListener('click',mostra);
+  input.addEventListener('keydown',e=>{
+    const it=[...box.querySelectorAll('.ac-item')];
+    if(e.key==='ArrowDown'&&it.length){e.preventDefault();sel=Math.min(it.length-1,sel+1);}
+    else if(e.key==='ArrowUp'&&it.length){e.preventDefault();sel=Math.max(0,sel-1);}
+    else if(e.key==='Enter'&&sel>=0&&it[sel]){e.preventDefault();it[sel].click();return;}
+    else if(e.key==='Escape'){fecha();return;}else return;
+    it.forEach((b,i)=>b.classList.toggle('sel',i===sel));if(it[sel])it[sel].scrollIntoView({block:'nearest'});
+  });
+  box.addEventListener('mousedown',e=>e.preventDefault());
+  box.addEventListener('click',e=>{const b=e.target.closest('.ac-item');if(!b)return;input.value=b.textContent;fecha();input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));if(aoEscolher)aoEscolher(input.value);});
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))fecha();});
+  input.addEventListener('blur',()=>setTimeout(fecha,150));
+}
+function montaCats(){
+  const cats=[...((mem.mat||[]).length?['Recentes']:[]),...Object.keys(MAT_CAT)];
+  if(!cats.includes(catAtual))catAtual=cats[0];
+  $('cats').innerHTML=cats.map(c=>'<button type="button" class="cat'+(c===catAtual?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
+  const L=catAtual==='Recentes'?(mem.mat||[]).slice(0,24):MAT_CAT[catAtual];
+  $('sug').innerHTML=L.map(v=>'<button type="button" data-m="'+esc(v)+'">'+esc(v)+'</button>').join('');
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;catAtual=b.dataset.c;montaCats();});
+$('sug').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('material').value=b.dataset.m;$('material').classList.remove('falta');$('qtd').focus();});
+
+/* ---------- ajuda "?" por campo ---------- */
+function htmlAjuda(k){const a=AJUDA[k];return esc(a.x)+(a.e?'<span class="art" style="color:#4a5568;font-weight:500">Exemplo: '+esc(a.e)+'</span>':'')+(a.a?'<span class="art">'+esc(a.a)+'</span>':'');}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ajuda-btn');if(!b)return;
+  const k=b.dataset.aj,box=$('aj-'+k);if(!box||!AJUDA[k])return;
+  const abre=!box.classList.contains('on');if(abre)box.innerHTML=htmlAjuda(k);
+  box.classList.toggle('on',abre);b.setAttribute('aria-expanded',String(abre));
+});
+function montaGuiaCampos(){
+  $('guiaCampos').innerHTML='<h2>Explicação de cada campo</h2>'+ORDEM_GUIA.map(k=>{const a=AJUDA[k];
+    return '<div class="g-campo"><h3>'+esc(a.t)+(a.soGuia?'':(a.o?'<span class="obr">obrigatório no app</span>':'<span class="opc">opcional</span>'))+'</h3><p style="margin:3px 0">'+esc(a.x)+'</p>'+(a.e?'<div class="ex">Exemplo: '+esc(a.e)+'</div>':'')+(a.a?'<span class="art">'+esc(a.a)+'</span>':'')+'</div>';}).join('');
+}
+
+/* ---------- etiquetas ---------- */
+const layoutDe=(tam,txt,qr)=>qr&&tam==='tam-35x22'?'mini':(qr&&!txt?'soqr':(qr&&txt?'completo':'texto'));
+function htmlEtiqueta(it,i,tam,txt,qr){
+  const lay=layoutDe(tam,txt,qr),T=TAM[tam],num='#'+i+'/'+it.qtd;
+  const qrHTML=px=>QREncoder.svg(conteudoQR(it,i),px);
+  let h='';
+  if(lay==='mini'||lay==='soqr'){
+    const px=lay==='mini'?T.qr:T.qrSo;
+    h='<div class="etq-central"><div class="etq-qr">'+qrHTML(px)+'</div><div class="linha-final">'+esc(it.lote)+' | VAL '+esc(it.val)+'</div>'+(lay==='soqr'?'<div class="linha-final" style="font-weight:normal">'+esc(num)+'</div>':'')+'</div>';
+  }else{
+    h='<div class="etq-topo"><span>'+esc(it.clinica)+'</span><span>'+esc(it.autoclave)+'</span></div>'
+     +'<div class="etq-corpo"><div class="etq-textos"><div class="etq-material">'+esc(it.material.toUpperCase())+'</div>'
+     +'<div><b>EST:</b> '+esc(it.est)+'</div><div><b>VAL:</b> '+esc(it.val)+'</div><div><b>LOTE:</b> '+esc(it.lote)+'</div><div><b>RESP:</b> '+esc(it.resp)+'</div></div>'
+     +(lay==='completo'?'<div class="etq-qr">'+qrHTML(T.qr)+'</div>':'')+'</div>'
+     +'<div class="etq-rodape"><span>RDC 1.002/2025 · ANVISA</span><span>'+esc(num)+'</span></div>';
+  }
+  return '<div class="etiqueta '+tam+'">'+h+'</div>';
+}
+const BASE_PT={'tam-60x40':8,'tam-50x30':6.8,'tam-92x35':8.5,'tam-35x22':5.5};
+const AJUSTE={};
+/* mede fora da tela e reduz a fonte até lote, responsável e material caberem inteiros */
+function ajuste(it,tam,txt,qr){
+  const chave=JSON.stringify([it.clinica,it.material,it.lote,it.resp,it.autoclave,it.qtd,tam,txt,qr]);
+  if(AJUSTE[chave])return AJUSTE[chave];
+  const d=document.createElement('div');d.style.cssText='position:absolute;left:-9999px;top:0';d.innerHTML=htmlEtiqueta(it,it.qtd,tam,txt,qr);document.body.appendChild(d);
+  const e=d.firstChild;
+  const cabe=()=>{const t=e.querySelector('.etq-textos'),c=e.querySelector('.etq-corpo');
+    const larg=[...e.querySelectorAll('.etq-textos>div,.linha-final')].every(x=>x.scrollWidth<=x.clientWidth);
+    const alt=!t||t.scrollHeight<=c.clientHeight;
+    const R=e.getBoundingClientRect();
+    const dentro=[...e.querySelectorAll('.linha-final,.etq-qr')].every(x=>{const r=x.getBoundingClientRect();return r.left>=R.left&&r.right<=R.right+.5&&r.top>=R.top&&r.bottom<=R.bottom+.5;});
+    return dentro&&larg&&alt&&e.scrollHeight<=e.clientHeight;};
+  let f=1,ok=false;
+  for(;f>=0.695;f-=0.02){
+    e.style.fontSize=(BASE_PT[tam]*f).toFixed(2)+'pt';
+    e.classList.remove('quebra'); if(cabe()){ok=true;break;}
+    if(f<=0.86){e.classList.add('quebra'); if(cabe()){ok=true;break;}}
+  }
+  const r={ok,classe:e.classList.contains('quebra')?' quebra':'',estilo:' style="font-size:'+e.style.fontSize+'"'};
+  d.remove();return AJUSTE[chave]=r;
+}
+function renderFolhas(){
+  const tam=cfg.tamanho,T=TAM[tam],box=$('paginas');
+  const todas=[];itens.forEach(it=>{for(let i=1;i<=it.qtd;i++)todas.push([it,i]);});
+  if(!todas.length){box.innerHTML='<div class="vazio-prev">Nenhuma etiqueta na folha ainda.<br>Preencha os dados e toque em “Salvar na folha”.</div>';$('infoFolhas').textContent='';fit();return;}
+  const nF=Math.ceil(todas.length/T.cap);let h='';
+  for(let f=0;f<nF;f++){
+    const parte=todas.slice(f*T.cap,(f+1)*T.cap);
+    h+='<div class="folha-bloco"><div class="folha-rot">Folha '+(f+1)+' de '+nF+' · '+parte.length+' etiqueta'+(parte.length===1?'':'s')+'</div><div class="folha-a4" data-t="'+tam+'">'+parte.map(([it,i])=>{const a=ajuste(it,tam,cfg.texto,cfg.qr);return htmlEtiqueta(it,i,tam,cfg.texto,cfg.qr).replace('<div class="etiqueta '+tam+'">','<div class="etiqueta '+tam+a.classe+'"'+a.estilo+'>');}).join('')+'</div></div>';
+  }
+  box.innerHTML=h;
+  $('infoFolhas').textContent='· '+todas.length+' etiqueta'+(todas.length===1?'':'s')+' em '+nF+' folha'+(nF===1?'':'s')+' (cabem '+T.cap+' por folha)';
+  fit();
+}
+function fit(){
+  const e=$('escala'),pg=$('paginas');if(!e||!pg||!e.clientWidth)return;
+  pg.style.transform='none';e.style.height='auto';
+  const s=Math.min(1,e.clientWidth/(pg.scrollWidth||794));
+  pg.style.transform=s<1?'scale('+s+')':'none';
+  e.style.height=(pg.offsetHeight*s)+'px';
+}
+function renderLista(){
+  const L=$('lista');let total=0;
+  L.innerHTML=itens.length?itens.map(it=>{total+=it.qtd;return '<div class="item-fila"><span><b>'+it.qtd+'×</b> '+esc(it.material)+' <small>(lote '+esc(it.lote)+' · val '+esc(it.val)+')</small></span><button type="button" class="rm" data-rm="'+it.id+'" aria-label="Remover '+esc(it.material)+'">✕</button></div>';}).join(''):'<div class="vazio-lista">Nenhum item ainda.</div>';
+  $('resumo').textContent=total+' etiqueta'+(total===1?'':'s');
+}
+
+/* ---------- rastreabilidade: registro de cada carga (art. 91) ---------- */
+const novoId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function lerCiclo(){return {oper:$('oper').value.trim(),temp:$('temp').value.trim(),tempo:$('tempo').value.trim(),pressao:$('pressao').value.trim(),quimico:$('quimico').value,biologico:$('biologico').value,bd:$('bd').value,obs:$('obs').value.trim()};}
+function aplicaCiclo(c){$('oper').value=(c&&c.oper)||'';$('temp').value=(c&&c.temp)||'';$('tempo').value=(c&&c.tempo)||'';$('pressao').value=(c&&c.pressao)||'';$('quimico').value=(c&&c.quimico)||'';$('biologico').value=(c&&c.biologico)||'';$('bd').value=(c&&c.bd)||'';$('obs').value=(c&&c.obs)||'';}
+const achaCarga=(lote,iso)=>cargas.find(c=>norm(c.lote)===norm(lote)&&(!iso||c.data===iso));
+function registraCarga(it,ciclo){
+  let c=achaCarga(it.lote,it.estISO);
+  if(!c){c={id:novoId(),lote:it.lote,data:it.estISO,clinica:it.clinica,autoclave:it.autoclave,operador:ciclo.oper||it.resp,temp:'',tempo:'',pressao:'',quimico:'',biologico:'',bd:'',obs:'',pacotes:[],criado:new Date().toISOString()};cargas.push(c);}
+  c.clinica=it.clinica||c.clinica;if(it.autoclave)c.autoclave=it.autoclave;
+  if(ciclo.oper)c.operador=ciclo.oper;
+  ['temp','tempo','pressao','quimico','biologico','bd','obs'].forEach(k=>{if(ciclo[k])c[k]=ciclo[k];});
+  c.pacotes.push({id:it.id,material:it.material,qtd:it.qtd,val:it.val,valISO:it.valISO,resp:it.resp});
+  return c;
+}
+const bdg=v=>{if(!v)return '<span class="bd nd">—</span>';const n=norm(v);
+  if(/nao conforme|positivo/.test(n))return '<span class="bd nok">'+esc(v)+'</span>';
+  if(/aguardando/.test(n))return '<span class="bd pend">'+esc(v)+'</span>';
+  if(/conforme|negativo/.test(n))return '<span class="bd ok">'+esc(v)+'</span>';
+  return '<span class="bd nd">'+esc(v)+'</span>';};
+const reprovada=c=>!!c&&/n[aã]o conforme|positivo/i.test([c.quimico,c.biologico,c.bd].join(' '));
+const itemReprovado=it=>reprovada(achaCarga(it.lote,it.estISO));
+/* tira da folha as etiquetas de cargas reprovadas (o registro é mantido) */
+function retiraReprovadas(){const n=itens.length;itens=itens.filter(it=>!itemReprovado(it));return n-itens.length;}
+const totPacotes=c=>c.pacotes.reduce((a,p)=>a+(+p.qtd||0),0);
+const parametros=c=>[c.temp&&(c.temp+' °C'),c.tempo&&(c.tempo+' min'),c.pressao&&(c.pressao+' bar')].filter(Boolean).join(' · ')||'—';
+function filtradas(){
+  const q=norm($('rBusca').value),f=$('rFiltro').value;
+  return cargas.filter(c=>{
+    if(q){const t=norm([c.lote,c.autoclave,c.operador,c.clinica,c.obs,...c.pacotes.map(p=>p.material)].join(' '));if(!q.split(/\s+/).every(w=>t.includes(w)))return false;}
+    if(f==='pend')return /aguardando/i.test(c.biologico||'');
+    if(f==='nok')return /n[aã]o conforme|positivo/i.test([c.quimico,c.biologico,c.bd].join(' '));
+    if(f==='30')return diasAte(c.data)>=-30;
+    return true;
+  }).sort((a,b)=>(b.data+b.criado).localeCompare(a.data+a.criado));
+}
+function renderRast(){
+  $('contRast').textContent=cargas.length;
+  const pk=cargas.reduce((a,c)=>a+totPacotes(c),0);
+  const pend=cargas.filter(c=>/aguardando/i.test(c.biologico||'')).length;
+  const nok=cargas.filter(c=>/n[aã]o conforme|positivo/i.test([c.quimico,c.biologico,c.bd].join(' '))).length;
+  const venc=cargas.reduce((a,c)=>a+c.pacotes.filter(p=>{const d=diasAte(p.valISO);return d>=0&&d<=30;}).reduce((s,p)=>s+(+p.qtd||0),0),0);
+  $('stats').innerHTML='<div class="stat"><b>'+cargas.length+'</b><span>Cargas registradas</span></div><div class="stat"><b>'+pk+'</b><span>Pacotes etiquetados</span></div>'
+   +'<div class="stat'+(pend?' alerta':'')+'"><b>'+pend+'</b><span>Biológico aguardando</span></div><div class="stat'+(nok?' alerta':'')+'"><b>'+nok+'</b><span>Com não conformidade</span></div><div class="stat"><b>'+venc+'</b><span>Pacotes vencem em 30 dias</span></div>';
+  const L=filtradas(),t=$('rTabela');
+  if(!L.length){t.innerHTML='<div class="vazio-rast">'+(cargas.length?'Nenhuma carga com esse filtro.':'Nenhuma carga registrada ainda. Ao tocar em “Salvar na folha”, a carga aparece aqui.')+'</div>';return;}
+  t.innerHTML='<table class="rast"><thead><tr><th>Data</th><th>Lote</th><th>Autoclave</th><th>Operador</th><th>Pacotes</th><th>Parâmetros</th><th>Integrador</th><th>Biológico</th><th></th></tr></thead><tbody>'
+   +L.map(c=>'<tr><td data-l="Data">'+esc(isoBR(c.data))+'</td><td data-l="Lote"><b>'+esc(c.lote)+'</b></td><td data-l="Autoclave">'+esc(c.autoclave||'—')+'</td><td data-l="Operador">'+esc(c.operador||'—')+'</td><td data-l="Pacotes">'+totPacotes(c)+' ('+c.pacotes.length+' tipo'+(c.pacotes.length===1?'':'s')+')</td><td data-l="Parâmetros">'+esc(parametros(c))+'</td><td data-l="Integrador">'+bdg(c.quimico)+'</td><td data-l="Biológico">'+bdg(c.biologico)+'</td><td class="acoes-c"><button type="button" class="btn btn-outline btn-sm" data-abre="'+c.id+'"><svg class="i"><use href="#i-edit"/></svg> Abrir</button></td></tr>').join('')+'</tbody></table>';
+}
+$('rTabela').addEventListener('click',e=>{const b=e.target.closest('[data-abre]');if(b)abrirCarga(b.dataset.abre);});
+['rBusca','rFiltro'].forEach(id=>$(id).addEventListener('input',renderRast));
+
+function abrirCarga(id){
+  const c=cargas.find(x=>x.id===id);if(!c)return;
+  const op=(arr,v)=>arr.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('');
+  $('mcCorpo').innerHTML='<h3 id="mcTit"><svg class="i"><use href="#i-clip"/></svg> Carga '+esc(c.lote)+' — '+esc(isoBR(c.data))+'</h3>'
+   +'<div class="campos"><div class="form-group"><label for="mAuto">Autoclave</label><input class="input" id="mAuto" value="'+esc(c.autoclave||'')+'"></div>'
+   +'<div class="form-group"><label for="mOper">Operador</label><input class="input" id="mOper" value="'+esc(c.operador||'')+'"></div>'
+   +'<div class="form-group"><label for="mTemp">Temperatura (°C)</label><input class="input" id="mTemp" inputmode="decimal" value="'+esc(c.temp||'')+'"></div>'
+   +'<div class="form-group"><label for="mTempo">Tempo (min)</label><input class="input" id="mTempo" inputmode="decimal" value="'+esc(c.tempo||'')+'"></div>'
+   +'<div class="form-group"><label for="mPress">Pressão (bar)</label><input class="input" id="mPress" inputmode="decimal" value="'+esc(c.pressao||'')+'"></div></div>'
+   +'<div class="campos"><div class="form-group"><label for="mQuim">Integrador químico</label><select class="input" id="mQuim"><option value="">Não registrado</option>'+op(['Conforme','Não conforme'],c.quimico)+'</select></div>'
+   +'<div class="form-group"><label for="mBio">Indicador biológico</label><select class="input" id="mBio"><option value="">Não se aplica</option>'+op(['Aguardando leitura','Negativo (conforme)','Positivo (não conforme)'],c.biologico)+'</select></div>'
+   +'<div class="form-group"><label for="mBd">Bowie &amp; Dick</label><select class="input" id="mBd"><option value="">Não se aplica</option>'+op(['Conforme','Não conforme'],c.bd)+'</select></div></div>'
+   +'<div class="campos c1"><div class="form-group"><label for="mObs">Observações</label><input class="input" id="mObs" value="'+esc(c.obs||'')+'"></div></div>'
+   +'<div class="rot-mini">Pacotes desta carga ('+totPacotes(c)+')</div>'
+   +c.pacotes.map(p=>'<div class="pk"><span><b>'+p.qtd+'×</b> '+esc(p.material)+'</span><span>val '+esc(p.val)+' · '+esc(p.resp||'')+'</span></div>').join('')
+   +'<div class="botoes" style="margin-top:14px;justify-content:space-between"><div class="botoes"><button type="button" class="btn btn-danger btn-sm" id="mExcluir"><svg class="i"><use href="#i-trash"/></svg> Excluir registro</button><button type="button" class="btn btn-outline btn-sm" id="mReimp"><svg class="i"><use href="#i-printer"/></svg> Reimprimir etiquetas</button></div>'
+   +'<div class="botoes"><button type="button" class="btn btn-outline" id="mFechar">Fechar</button><button type="button" class="btn btn-success" id="mSalvar"><svg class="i"><use href="#i-check"/></svg> Salvar</button></div></div>';
+  $('modalCarga').classList.add('on');
+  const fecha=()=>$('modalCarga').classList.remove('on');
+  $('mFechar').onclick=fecha;
+  $('mSalvar').onclick=()=>{
+    Object.assign(c,{autoclave:$('mAuto').value.trim(),operador:$('mOper').value.trim(),temp:$('mTemp').value.trim(),tempo:$('mTempo').value.trim(),pressao:$('mPress').value.trim(),quimico:$('mQuim').value,biologico:$('mBio').value,bd:$('mBd').value,obs:$('mObs').value.trim()});
+    const tirou=retiraReprovadas();tudo();fecha();
+    if(reprovada(c))toast('Carga NÃO CONFORME: não liberar. Recolha e reprocesse os pacotes.'+(tirou?' Etiquetas retiradas da folha.':''),true);else toast('Registro atualizado.');
+  };
+  $('mReimp').onclick=()=>{
+    if(reprovada(c)){toast('Carga não conforme: reimpressão bloqueada. Reprocesse os pacotes.',true);return;}
+    c.pacotes.forEach(p=>itens.push({id:seq++,clinica:c.clinica,material:p.material,est:isoBR(c.data),estISO:c.data,val:p.val,valISO:p.valISO,lote:c.lote,autoclave:c.autoclave||'',resp:p.resp||c.operador||'',qtd:p.qtd}));
+    tudo();fecha();irPara('etq');toast('Etiquetas desta carga voltaram para a folha.');
+  };
+  $('mExcluir').onclick=()=>{
+    const anos=(Date.now()-new Date(c.criado))/(365.25*864e5);
+    const msg=anos<5?'A norma exige guardar o registro por, no mínimo, 5 anos (art. 92). Este registro tem menos que isso.\n\nExcluir mesmo assim?':'Excluir o registro da carga '+c.lote+'?';
+    if(!confirm(msg))return;
+    cargas=cargas.filter(x=>x.id!==c.id);salvaTudo();renderRast();fecha();toast('Registro excluído.');
+  };
+}
+$('modalCarga').addEventListener('click',e=>{if(e.target===$('modalCarga'))$('modalCarga').classList.remove('on');});
+
+/* exportar / imprimir / backup */
+function baixa(nome,conteudo,tipo){const b=new Blob([conteudo],{type:tipo}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+$('rCsv').onclick=()=>{
+  const L=filtradas();if(!L.length){toast('Não há registros para exportar.',true);return;}
+  const cel=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const cab=['Data','Lote','Autoclave','Operador','Temperatura (C)','Tempo (min)','Pressao (bar)','Integrador quimico','Indicador biologico','Bowie & Dick','Observacoes','Clinica','Material','Qtd','Validade','Responsavel pelo preparo'];
+  const linhas=[];L.forEach(c=>c.pacotes.forEach(p=>linhas.push([isoBR(c.data),c.lote,c.autoclave,c.operador,c.temp,c.tempo,c.pressao,c.quimico,c.biologico,c.bd,c.obs,c.clinica,p.material,p.qtd,p.val,p.resp].map(cel).join(';'))));
+  baixa('rastreabilidade-cme-'+hojeISO()+'.csv','\ufeff'+[cab.join(';'),...linhas].join('\r\n'),'text/csv;charset=utf-8');toast('CSV baixado.');
+};
+const MODOS=['print-etq','print-rel','print-pop','print-guia','pop-quadro'];
+function limpaModo(){document.body.classList.remove(...MODOS);}
+function imprime(modo){
+  limpaModo();
+  document.body.classList.add('print-'+modo);
+  setTimeout(()=>window.print(),50);
+}
+/* Ctrl+P ou menu do navegador: imprime a aba aberta */
+window.addEventListener('beforeprint',()=>{
+  if(document.body.classList.contains('modo-viewer')||MODOS.some(m=>document.body.classList.contains(m)))return;
+  const aba=(document.querySelector('.painel.ativo')||{}).id;
+  const modo={'p-etq':'etq','p-rast':'rel','p-pop':'pop','p-guia':'guia'}[aba];
+  if(!modo)return;
+  if(modo==='rel')montaRelatorio();
+  document.body.classList.add('print-'+modo);
+});
+window.addEventListener('afterprint',()=>{limpaModo();fit();});
+function montaRelatorio(){
+  const L=filtradas();
+  if(!L.length){$('relatorio').innerHTML='<div class="rel-doc"><h2>Rastreabilidade</h2><div>Não há registros para imprimir.</div></div>';return false;}
+  const nome=cfg.clinica||pop.clinica||'';
+  $('relatorio').innerHTML='<div class="rel-doc"><h2>Relatório de rastreabilidade — esterilização em autoclave</h2><div>'+esc(nome)+' · emitido em '+fmtBR(new Date())+' · RDC Anvisa 1.002/2025, arts. 91 e 92</div>'
+   +'<table><thead><tr><th>Data</th><th>Lote</th><th>Autoclave</th><th>Operador</th><th>Pacotes</th><th>Parâmetros</th><th>Integrador</th><th>Biológico</th><th>Bowie &amp; Dick</th></tr></thead><tbody>'
+   +L.map(c=>'<tr><td>'+esc(isoBR(c.data))+'</td><td>'+esc(c.lote)+'</td><td>'+esc(c.autoclave||'')+'</td><td>'+esc(c.operador||'')+'</td><td>'+c.pacotes.map(p=>p.qtd+'× '+esc(p.material)).join('; ')+'</td><td>'+esc(parametros(c))+'</td><td>'+esc(c.quimico||'—')+'</td><td>'+esc(c.biologico||'—')+'</td><td>'+esc(c.bd||'—')+'</td></tr>').join('')
+   +'</tbody></table><div class="pop-ass" style="margin-top:46px"><div>Responsável técnico</div><div>Data</div></div></div>';
+  return true;
+}
+$('rRel').onclick=()=>{if(montaRelatorio())imprime('rel');else toast('Não há registros para imprimir.',true);};
+$('rBackup').onclick=()=>{
+  const dados={};[KF,KC,KM,KR,KP].forEach(k=>dados[k]=ler(k,null));
+  baixa('backup-ons-cme-'+hojeISO()+'.json',JSON.stringify({app:'ons-cme-plus',versao:1,exportado:new Date().toISOString(),dados},null,1),'application/json');toast('Backup baixado. Guarde o arquivo em local seguro.');
+};
+$('rRestaurar').onclick=()=>$('rArquivo').click();
+$('rArquivo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(r.result);if(!j||j.app!=='ons-cme-plus'||!j.dados)throw new Error('arquivo inválido');
+      if(!confirm('Restaurar o backup de '+(j.exportado?new Date(j.exportado).toLocaleString('pt-BR'):'data desconhecida')+'?\nIsto substitui os dados atuais deste aparelho.'))return;
+      Object.keys(j.dados).forEach(k=>{if([KF,KC,KM,KR,KP].includes(k)&&j.dados[k]!==null)localStorage.setItem(k,JSON.stringify(limpaDados(j.dados[k])));});
+      location.reload();
+    }catch(err){toast('Arquivo de backup inválido.',true);}
+  };r.readAsText(f);e.target.value='';
+});
+
+/* ---------- POP ---------- */
+const POP_MODELO=`
+<h3>1. Objetivo</h3>
+<p>Padronizar a identificação (rotulagem), a validade e a rastreabilidade dos pacotes de dispositivos médicos (DM) esterilizados em autoclave neste serviço, conforme a RDC Anvisa nº 1.002/2025.</p>
+<h3>2. Campo de aplicação</h3>
+<p>Todos os profissionais que participam do preparo, da esterilização, do armazenamento e da distribuição de DM críticos (art. 49) processados em esterilizador pequeno a vapor d’água (câmara de até 60 L).</p>
+<h3>3. Responsabilidades</h3>
+<ul>
+<li><b>Responsável técnico (RT):</b> elaborar, implementar e revisar este POP <span class="art">(arts. 57, 110 e 111)</span>; definir o prazo de validade da esterilidade <span class="art">(art. 82)</span>.</li>
+<li><b>Responsável legal (RL):</b> aprovar e assinar a série de documentos de boas práticas <span class="art">(art. 111, III)</span>.</li>
+<li><b>Equipe:</b> executar o procedimento, registrar cada carga e assinar a ciência deste documento <span class="art">(art. 6º, parágrafo único)</span>; receber capacitação admissional e periódica <span class="art">(art. 114)</span>.</li>
+</ul>
+<h3>4. Materiais e equipamentos</h3>
+<ul>
+<li>Autoclave (vapor saturado sob pressão) e termosseladora.</li>
+<li>Embalagem específica para esterilização, conforme ABNT NBR 14990 <span class="art">(art. 3º, XXVI e art. 73)</span>.</li>
+<li>Indicador tipo 1 na embalagem de cada pacote <span class="art">(art. 78)</span>.</li>
+<li>Etiquetas adesivas capazes de se manter legíveis e afixadas até o uso <span class="art">(art. 80)</span>.</li>
+<li>Pacote teste com integrador químico tipo 5 ou 6 e indicador biológico <span class="art">(arts. 89 e 90)</span>.</li>
+</ul>
+<h3>5. Procedimento</h3>
+<ol>
+<li><b>Pré-limpeza</b> logo após o atendimento de cada paciente <span class="art">(art. 59)</span>.</li>
+<li><b>Limpeza manual</b>, complementada por cuba ultrassônica nos DM de conformação complexa <span class="art">(arts. 61 e 62)</span>.</li>
+<li><b>Secagem</b> e <b>inspeção visual</b> da limpeza e da integridade com lente de, no mínimo, 8 vezes de aumento <span class="art">(arts. 70 e 71)</span>.</li>
+<li><b>Embalagem</b> em material específico, com selagem livre de fissuras, rugas e furos e com abertura asséptica; fechar sem fita zebrada <span class="art">(arts. 73 a 75)</span>.</li>
+<li><b>Identificação:</b> fixar a etiqueta sobre a face plástica do papel grau cirúrgico, com data da esterilização, nome do responsável pelo preparo, lote da carga e identificação do conteúdo <span class="art">(arts. 79 a 81)</span>.</li>
+<li><b>Montagem da carga</b> conforme o fabricante: pacotes afastados das paredes da câmara; papel com papel e plástico com plástico; sem empilhar pacotes na horizontal <span class="art">(art. 86)</span>.</li>
+<li><b>Ciclo e monitoramento:</b> Bowie &amp; Dick no primeiro ciclo do dia (autoclave com bomba de vácuo); pacote teste com biológico e integrador toda semana, no primeiro ciclo do dia; integrador nos demais ciclos <span class="art">(arts. 88 a 90)</span>.</li>
+<li><b>Registro da carga</b> no ONS CME Plus (aba Rastreabilidade) <span class="art">(art. 91)</span>.</li>
+<li><b>Armazenamento</b> em local exclusivo, seco, protegido da luz solar direta e longe de sifão de pia, com manipulação mínima <span class="art">(art. 102)</span>.</li>
+<li><b>Uso:</b> conferir validade e integridade da embalagem antes de abrir. Não usar pacote violado, sujo, amassado ou molhado <span class="art">(art. 102, §4º)</span>.</li>
+</ol>
+<h3>6. Rotulagem e validade</h3>
+<p>A etiqueta contém, no mínimo: data da esterilização; nome do responsável pelo preparo; lote da carga; identificação dos DM do pacote, quando a embalagem não for transparente <span class="art">(art. 81)</span>. O prazo de validade adotado por este serviço está indicado no quadro do cabeçalho. A data limite de uso não pode exceder a validade da embalagem. Havendo suspeita de violação, umidade, sujidade, dano físico ou alteração no armazenamento, o material deve ser reprocessado antes do uso <span class="art">(art. 82, §§2º e 3º)</span>.</p>
+<h3>7. Rastreabilidade e registros</h3>
+<p>Cada carga é registrada com: data da esterilização; número do lote (único para cada carga); identificação da autoclave, quando houver mais de uma; resultado do pacote teste; relação dos pacotes esterilizados; nome do operador; e parâmetros físicos (tempo, temperatura e pressão) <span class="art">(art. 91 e §§)</span>. Os registros são arquivados por, no mínimo, <b>5 anos</b> <span class="art">(art. 92)</span>. Realizar cópia de segurança (backup) periódica dos registros.</p>
+<h3>8. Não conformidades e recolhimento de lote <small>(conduta recomendada)</small></h3>
+<ul>
+<li>Integrador químico não conforme, indicador biológico positivo, falha do equipamento ou embalagem comprometida: <b>não liberar</b> os pacotes da carga.</li>
+<li>Localizar, pelo número do lote, todos os pacotes da carga (aba Rastreabilidade) e recolhê-los, inclusive os já distribuídos.</li>
+<li>Reprocessar os DM e registrar a ocorrência, a causa e a ação corretiva; comunicar o RT.</li>
+</ul>
+<h3>9. Equipamentos</h3>
+<p>Manter registros das atividades de assistência técnica, manutenção, calibração e ajuste dos equipamentos, com identificação do serviço e do equipamento, detalhamento do serviço e assinatura do executor <span class="art">(arts. 130 e 134)</span>. As incubadoras de indicadores biológicos devem passar por manutenção preventiva, no mínimo, anual <span class="art">(art. 136)</span>.</p>
+<h3>10. Revisão</h3>
+<p>Revisar este POP a cada 2 anos, no mínimo, ou quando houver mudança no perfil do serviço, no tipo de assistência ou nos procedimentos <span class="art">(art. 111, IV)</span>.</p>`;
+function renderPOP(){
+  const rev=pop.data?(()=>{const d=isoDate(pop.data);d.setFullYear(d.getFullYear()+2);return fmtBR(d);})():'—';
+  const L=(l,v)=>'<tr><td class="l">'+l+'</td><td>'+(v?esc(v):'&nbsp;')+'</td></tr>';
+  $('popDoc').innerHTML='<h2>POP — Identificação, validade e rastreabilidade de pacotes esterilizados</h2><div class="sub-pop">Documento da série de boas práticas de funcionamento · RDC Anvisa nº 1.002/2025</div>'
+   +'<table class="pop-cab"><tbody>'+L('Serviço',pop.clinica)+L('CNPJ',pop.cnpj)+L('Setor / local',pop.setor)+L('Equipamento(s) de esterilização',pop.auto)
+   +L('Prazo de validade adotado (art. 82)',prazoTexto())+L('Elaborado por (RT)',[pop.rt,pop.cro].filter(Boolean).join(' — '))+L('Responsável legal',pop.rl)
+   +L('Versão / data de elaboração',(pop.versao||'')+' / '+(pop.data?isoBR(pop.data):''))+L('Próxima revisão (até)',rev)+'</tbody></table>'
+   +'<div class="pop-corpo" id="popCorpo">'+(pop.html?limpaHTML(pop.html):POP_MODELO)+'</div>'
+   +'<div class="pop-ass"><div>Responsável técnico'+(pop.rt?' — '+esc(pop.rt):'')+'</div><div>Responsável legal'+(pop.rl?' — '+esc(pop.rl):'')+'</div></div>'
+   +'<div class="pop-rod">Modelo de apoio gerado pelo ONS CME Plus (ONS OdontoTécnica). Adapte à realidade do serviço; o documento só vale depois de aprovado e assinado (art. 111).</div>';
+  if(editandoPop)$('popCorpo').setAttribute('contenteditable','true');
+}
+let editandoPop=false;
+const popMap={pClinica:'clinica',pCnpj:'cnpj',pSetor:'setor',pRt:'rt',pCro:'cro',pRl:'rl',pAuto:'auto',pData:'data',pVersao:'versao'};
+Object.keys(popMap).forEach(id=>$(id).addEventListener('input',()=>{pop[popMap[id]]=$(id).value;gravar(KP,pop);renderPOP();}));
+$('popEditar').onclick=()=>{
+  editandoPop=!editandoPop;const c=$('popCorpo');
+  if(editandoPop){c.setAttribute('contenteditable','true');c.focus();toast('Edite o texto do POP. Toque em “Concluir edição” ao terminar.');}
+  else{c.removeAttribute('contenteditable');pop.html=c.innerHTML;gravar(KP,pop);toast('Texto do POP salvo.');}
+  $('popEditar').querySelector('span').textContent=editandoPop?'Concluir edição':'Editar o texto';
+};
+$('popRestaurar').onclick=()=>{if(!confirm('Voltar ao texto-modelo? As suas edições do POP serão perdidas.'))return;pop.html=null;editandoPop=false;gravar(KP,pop);$('popEditar').querySelector('span').textContent='Editar o texto';renderPOP();};
+$('popImprimirQuadro').onclick=()=>{$('popImprimir').onclick();document.body.classList.add('pop-quadro');};
+$('popImprimir').onclick=()=>{
+  if(editandoPop){const c=$('popCorpo');pop.html=c.innerHTML;gravar(KP,pop);}
+  imprime('pop');
+};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='popCorpo'){pop.html=e.target.innerHTML;gravar(KP,pop);}});
+
+/* ---------- ações do formulário ---------- */
+function lerForm(){
+  cfg.tamanho=$('tamanho').value;cfg.texto=$('chkTexto').checked;cfg.qr=$('chkQR').checked;
+  cfg.clinica=$('clinica').value.trim();cfg.prazo=$('prazo').value;cfg.prazoDias=parseInt($('prazoDias').value)||60;
+  cfg.autoclave=$('autoclave').value.trim();cfg.resp=$('resp').value.trim();
+}
+function aplicaForm(){
+  $('tamanho').value=cfg.tamanho;$('chkTexto').checked=cfg.texto;$('chkQR').checked=cfg.qr;$('clinica').value=cfg.clinica;
+  $('prazo').value=cfg.prazo;$('prazoDias').value=cfg.prazoDias;$('boxDias').style.display=cfg.prazo==='dx'?'':'none';
+  $('autoclave').value=cfg.autoclave;$('resp').value=cfg.resp;
+}
+const avisoMini=()=>{$('avisoMini').style.display=(cfg.tamanho==='tam-35x22'&&cfg.qr&&cfg.texto)?'block':'none';};
+function tudo(){renderLista();renderFolhas();renderRast();salvaTudo();}
+function salvar(){
+  lerForm();
+  document.querySelectorAll('.falta').forEach(e=>e.classList.remove('falta'));
+  const obrig=[['clinica','o nome da clínica'],['material','o material do pacote'],['dataEst','a data da esterilização'],['lote','o lote da carga'],['resp','o nome do responsável pelo preparo']];
+  for(const [id,nome] of obrig){if(!$(id).value.trim()){$(id).classList.add('falta');$(id).focus();toast('Informe '+nome+' (a norma exige na etiqueta).',true);return;}}
+  const material=$('material').value.trim(),iso=$('dataEst').value,v=validade(iso),lote=$('lote').value.trim();
+  if(iso>hojeISO()){$('dataEst').classList.add('falta');toast('A data da esterilização não pode ser futura.',true);return;}
+  const outra=cargas.find(c=>norm(c.lote)===norm(lote)&&c.data!==iso);
+  if(outra&&!confirm('O lote "'+lote+'" já foi usado em '+isoBR(outra.data)+'.\nCada carga deve ter um lote único (art. 91, §2º).\n\nUsar o mesmo lote em outra data mesmo assim?'))return;
+  const qtdPedida=parseInt($('qtd').value)||1;
+  const it={id:seq++,clinica:cfg.clinica,material,est:fmtBR(isoDate(iso)),estISO:iso,val:fmtBR(v),valISO:toISO(v),lote,autoclave:cfg.autoclave,resp:cfg.resp,qtd:Math.min(500,Math.max(1,qtdPedida))};
+  $('qtd').value=it.qtd;
+  const carga=registraCarga(it,lerCiclo()),ruim=reprovada(carga);
+  if(ruim)retiraReprovadas();else itens.push(it);
+  cicloAuto=lerCiclo();
+  lembra('clinica',cfg.clinica);lembra('mat',material);lembra('aut',cfg.autoclave);lembra('resp',cfg.resp);
+  if(!pop.clinica){pop.clinica=cfg.clinica;$('pClinica').value=pop.clinica;}
+  montaCats();tudo();renderPOP();if(ruim)toast('Carga NÃO CONFORME: pacote registrado, mas sem etiqueta. Não liberar; reprocesse.',true);
+  else toast('Etiqueta na folha e carga registrada na Rastreabilidade.'+(qtdPedida>500?' Quantidade limitada a 500.':''));
+}
+$('btnSalvar').onclick=salvar;
+$('btnNova').onclick=()=>{$('material').value='';$('qtd').value=1;$('material').focus();};
+$('btnLimpar').onclick=()=>{if(!itens.length)return;if(confirm('Apagar todas as etiquetas da folha atual?\n(Os registros da aba Rastreabilidade não são apagados.)')){itens=[];tudo();toast('Folha limpa.');}};
+$('btnImprimir').onclick=()=>{if(itens.some(itemReprovado)){retiraReprovadas();tudo();toast('Etiquetas de carga não conforme foram retiradas da folha.',true);return;}if(itens.some(it=>!ajuste(it,cfg.tamanho,cfg.texto,cfg.qr).ok)){toast('Há texto longo demais para este tamanho. Use uma etiqueta maior ou abrevie.',true);return;}if(!itens.length){toast('Adicione ao menos uma etiqueta antes de imprimir.',true);return;}fit();imprime('etq');};
+$('lista').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const it=itens.find(i=>String(i.id)===b.dataset.rm);
+  const c=it&&achaCarga(it.lote,it.estISO),igual=p=>p.id===it.id&&p.material===it.material;
+  if(c&&c.pacotes.some(igual)&&confirm('Remover também da Rastreabilidade?\n\nOK: tira da folha e do registro (use se salvou por engano).\nCancelar: tira só da folha e mantém o registro.')){c.pacotes=c.pacotes.filter(p=>!igual(p));if(!c.pacotes.length&&!reprovada(c))cargas=cargas.filter(x=>x!==c);}
+  itens=itens.filter(i=>i!==it);tudo();});
+['tamanho','chkTexto','chkQR'].forEach(id=>$(id).addEventListener('change',()=>{
+  if(!$('chkTexto').checked&&!$('chkQR').checked)(id==='chkTexto'?$('chkQR'):$('chkTexto')).checked=true;
+  lerForm();avisoMini();renderFolhas();salvaTudo();}));
+$('prazo').addEventListener('change',()=>{$('boxDias').style.display=$('prazo').value==='dx'?'':'none';lerForm();atualizaValPrev();salvaTudo();renderPOP();});
+['prazoDias','dataEst'].forEach(id=>$(id).addEventListener('input',()=>{atualizaValPrev();if(id==='prazoDias'){lerForm();renderPOP();}}));
+['clinica','autoclave','resp'].forEach(id=>$(id).addEventListener('change',()=>{lerForm();salvaTudo();}));
+let cicloAuto={}; /* valores carregados pelo app, para não apagar o que foi digitado */
+function sincronizaCiclo(){
+  const lote=$('lote').value.trim(),c=lote?achaCarga(lote,$('dataEst').value):null,atual=lerCiclo(),novo={};
+  Object.keys(atual).forEach(k=>{
+    const digitado=atual[k]!==(cicloAuto[k]||'')?atual[k]:'';
+    let doLote=c?(k==='oper'?(c.operador===c.pacotes[0]?.resp?'':c.operador):c[k]):'';
+    novo[k]=doLote||digitado;
+  });
+  aplicaCiclo(novo);
+  cicloAuto={};if(c)Object.keys(atual).forEach(k=>{cicloAuto[k]=k==='oper'?(c.operador===c.pacotes[0]?.resp?'':c.operador):(c[k]||'');});
+  if(c)toast('Lote já registrado nesta data: os dados do ciclo foram carregados.');
+}
+['lote','dataEst'].forEach(id=>$(id).addEventListener('change',sincronizaCiclo));
+document.querySelectorAll('.input').forEach(e=>e.addEventListener('input',()=>e.classList.remove('falta')));
+$('btnPrev').onclick=()=>{cfg.previa=!cfg.previa;aplicaPrevia();gravar(KC,cfg);};
+function aplicaPrevia(){
+  document.body.classList.toggle('sem-previa',!cfg.previa);
+  const b=$('btnPrev');b.setAttribute('aria-pressed',String(cfg.previa));
+  b.innerHTML=cfg.previa?'<svg class="i"><use href="#i-eye-off"/></svg> <span>Ocultar pré-visualização</span>':'<svg class="i"><use href="#i-eye"/></svg> <span>Mostrar pré-visualização</span>';
+  if(cfg.previa)setTimeout(fit,30);
+}
+
+/* ---------- abas ---------- */
+function irPara(t){
+  limpaModo();
+  if(!['etq','rast','pop','guia'].includes(t))t='etq';
+  document.querySelectorAll('.painel').forEach(p=>p.classList.toggle('ativo',p.id==='p-'+t));
+  document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.tab===t;b.classList.toggle('ativa',on);b.setAttribute('aria-selected',String(on));if(on)b.scrollIntoView({inline:'center',block:'nearest'});});
+  try{history.replaceState(null,'','#'+t);}catch(e){}
+  if(t==='rast')renderRast();if(t==='etq')setTimeout(fit,30);if(t==='pop')renderPOP();
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)irPara(b.dataset.tab);});
+$('btnAjuda').onclick=()=>irPara('guia');
+
+/* ============================================================================
+   TELA DE CONSULTA (abre ao ler o QR Code de uma etiqueta)
+   ============================================================================ */
+function mostrarViewer(qs){
+  document.body.classList.add('modo-viewer');
+  const g=k=>(qs.get(k)||'').trim();
+  const estISO=deYymmdd(g('e')),valISO=deYymmdd(g('v'));
+  const dias=valISO?diasAte(valISO):null;
+  let st={k:'atencao',t:'DADOS INCOMPLETOS',d:'Não foi possível ler a validade deste QR Code.'};
+  if(dias!==null){
+    if(dias<0)st={k:'venc',t:'VENCIDO',d:'Validade encerrada há '+(-dias)+' dia'+(dias===-1?'':'s')+' ('+isoBR(valISO)+'). Não usar: reprocessar.'};
+    else if(dias===0)st={k:'atencao',t:'VENCE HOJE',d:'Última data de uso: '+isoBR(valISO)+'.'};
+    else if(dias<=30)st={k:'atencao',t:'DENTRO DO PRAZO',d:'Vence em '+dias+' dia'+(dias===1?'':'s')+' ('+isoBR(valISO)+').'};
+    else st={k:'ok',t:'DENTRO DO PRAZO',d:'Válido até '+isoBR(valISO)+' (faltam '+dias+' dias).'};
+  }
+  const n=g('n').split('.');
+  const linha=(l,v)=>v?'<div class="v-linha"><span>'+l+'</span><b>'+esc(v)+'</b></div>':'';
+  const carga=(g('l')&&estISO)?achaCarga(g('l'),estISO):null;
+  const ruim=carga&&/n[aã]o conforme|positivo/i.test([carga.quimico,carga.biologico,carga.bd].join(' '));
+  if(ruim)st={k:'venc',t:'NÃO LIBERAR',d:'Há resultado não conforme no registro desta carga. Não usar: recolher e reprocessar.'};
+  else if(st.k!=='venc'&&dias!==null){
+    if(carga&&/aguardando/i.test(carga.biologico||''))st={k:'atencao',t:'BIOLÓGICO PENDENTE',d:'Aguardando leitura do indicador biológico desta carga. Confirme a liberação com o responsável.'};
+    else if(!carga)st={k:'neutro',t:st.t,d:st.d+' Este aparelho não tem o registro do ciclo: a cor não confirma a liberação da carga.'};
+  }
+  const ciclo=carga?'<div class="v-ciclo"><h4>Registro do ciclo (neste aparelho)</h4>'
+    +'<div>Autoclave: <b>'+esc(carga.autoclave||'—')+'</b> · Operador: <b>'+esc(carga.operador||'—')+'</b></div>'
+    +'<div>Parâmetros: <b>'+esc(parametros(carga))+'</b></div>'
+    +'<div>Integrador químico: '+bdg(carga.quimico)+' · Biológico: '+bdg(carga.biologico)+(carga.bd?' · Bowie &amp; Dick: '+bdg(carga.bd):'')+'</div></div>':'';
+  $('viewer').innerHTML='<div class="v-card"><div class="v-status '+st.k+'"><b>'+esc(st.t)+'</b><span>'+esc(st.d)+'</span></div><div class="v-corpo">'
+    +linha('Clínica',g('c'))+linha('Material',g('m'))+linha('Esterilizado em',isoBR(estISO))+linha('Válido até',isoBR(valISO))+linha('Lote',g('l'))+linha('Autoclave',g('a'))+linha('Responsável pelo preparo',g('r'))
+    +(n[0]&&n[1]?linha('Etiqueta','#'+n[0]+' de '+n[1]):'')+'</div></div>'
+    +ciclo
+    +'<div class="v-aviso"><b>Antes de usar, confira a embalagem:</b><ul><li>Íntegra, seca, sem violação, sujidade ou amassados.</li><li>Indicador externo (tipo 1) com mudança de cor.</li><li>Validade dentro do prazo. Em caso de dúvida, reprocesse.</li></ul></div>'
+    +'<div class="v-rod">Pacote esterilizado — identificação conforme RDC Anvisa 1.002/2025, art. 81.<br>Ferramenta <b>ONS CME Plus</b> · <a href="'+esc(location.pathname)+'">Abrir o app</a> · <a href="https://wa.me/5535920004813" target="_blank" rel="noopener">ONS OdontoTécnica</a><br><span style="font-size:.66rem">As informações vêm do QR Code lido; confirme sempre na etiqueta impressa.</span></div>';
+  document.title='Pacote estéril — '+(g('m')||'consulta');
+}
+
+/* ---------- início ---------- */
+const qs=new URLSearchParams(location.search);
+cargas=ler(KR,[]);if(!Array.isArray(cargas))cargas=[];
+if(qs.has('e')&&qs.has('v')&&qs.has('l')){mostrarViewer(qs);registraSW();return;}
+const sv=ler(KF,{itens:[],seq:1});itens=Array.isArray(sv.itens)?sv.itens:[];seq=sv.seq||itens.reduce((m,i)=>Math.max(m,i.id),0)+1;
+cfg=Object.assign(cfg,ler(KC,{}));
+const m0=ler(KM,{});mem={clinica:m0.clinica||[],mat:m0.mat||[],aut:m0.aut||[],resp:m0.resp||[]};
+pop=Object.assign(pop,ler(KP,{}));if(!pop.data)pop.data=hojeISO();
+Object.keys(popMap).forEach(id=>{$(id).value=pop[popMap[id]]||'';});
+$('dataEst').value=hojeISO();
+aplicaForm();montaGuiaCampos();montaCats();atualizaValPrev();avisoMini();aplicaPrevia();atualizaQrInfo();
+autocompletar($('clinica'),()=>mem.clinica);
+autocompletar($('material'),()=>[...(mem.mat||[]),...MAT_TODOS.filter(m=>!(mem.mat||[]).some(x=>x.toLowerCase()===m.toLowerCase()))]);
+autocompletar($('autoclave'),()=>mem.aut);
+autocompletar($('resp'),()=>mem.resp);
+autocompletar($('oper'),()=>mem.resp);
+tudo();renderPOP();
+irPara((location.hash||'#etq').slice(1));
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',()=>setTimeout(fit,200));
+if('ResizeObserver' in window)new ResizeObserver(fit).observe($('escala'));
+function registraSW(){if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+registraSW();
+window.CME={definirBase:u=>{cfg.baseUrl=u;salvaTudo();atualizaQrInfo();renderFolhas();},estado:()=>({itens,cargas,cfg,pop})};
+})();
+</script>
+</body>
+</html>
